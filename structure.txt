@@ -1,0 +1,58 @@
+.
+├── data
+│   ├── bugfound_evo.csv
+│   ├── bugfound_llm.csv
+│   ├── d4j_evo_prefix
+│   ├── d4j_llm_prefix
+│   ├── gb_evo_prefix
+│   ├── gb_llm_prefix
+│   ├── run_record.tar.gz
+│   └── structure.txt
+├── eval
+│   ├── rq1.py
+│   └── rq3.py
+├── README.md
+├── requirements.txt
+├── RQ1
+│   ├── common
+│   ├── data
+│   ├── eval
+│   ├── extractor
+│   ├── lib
+│   ├── model
+│   ├── naive.py
+│   ├── README.md
+│   ├── requirements.txt
+│   ├── rq0.sh
+│   ├── rqs
+│   ├── run_exp_llm.sh
+│   ├── run_exp.sh
+│   ├── run_rq1_2.sh
+│   ├── run_rq3.sh
+│   └── toga.py
+├── RQ2
+│   ├── evaluation_p1.csv
+│   ├── evaluation_p2.csv
+│   ├── evaluation_p3.csv
+│   ├── evaluation_results.csv
+│   ├── sample_inputs.csv
+│   └── statistical.ipynb
+├── RQ3
+│   ├── ablation_data.tar.gz
+│   ├── deeporacle
+│   ├── without_both
+│   ├── without_exception_inf
+│   └── without_intent_inf
+├── src
+│   ├── ablation.py
+│   ├── baseline_llm.py
+│   ├── exception_judge.py
+│   ├── gen_oracle.py
+│   ├── gen_prefix_by_llm
+│   ├── get_intent.py
+│   ├── __init__.py
+│   ├── postprocess.py
+│   ├── processing.py
+│   ├── template
+│   └── voter.py
+└── structure.txt
