@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 query_llm = QueryLLM(
-    model='gpt-4o-2024-11-20', 
+    model=os.getenv('LLM_MODEL', 'gpt-4o-2024-11-20'), 
     api_key=os.getenv('OPENAI_API_KEY'), 
     api_base=os.getenv('OPENAI_API_BASE')
 )
@@ -118,7 +118,7 @@ def exception_judge(inputs_file, dir_path, version, exception_list):
     def process_row(index, row):
         test_prefix = row['test_prefix_true']
         focal_method = row['focal_method']
-        test_scenario = row['test_scenario']
+        test_scenario = row['test_intent'] if 'test_intent' in row and pd.notna(row['test_intent']) else row['test_scenario']
         javadoc = row['docstring']
 
         try:

@@ -1,0 +1,21 @@
+model,prefix_source,baseline,bug_L_only,bug_B_only,bug_p,fp_L_only,fp_B_only,fp_p,tp_L_only,tp_B_only,tp_p,precision_fisher_p
+qwen3.8-flash,evosuite,Signature-Only,21,17,0.627,36,171,<0.001,42,37,0.653,<0.001
+qwen3.8-flash,evosuite,Vanilla LLM,20,10,0.099,45,103,<0.001,36,34,0.905,0.012
+qwen3.8-flash,evosuite,Behavior-First,20,4,0.002,53,54,1.000,38,49,0.284,0.679
+qwen3.8-flash,evosuite,SHOULD-DO,18,7,0.043,50,66,0.163,34,50,0.101,1.000
+qwen3.8-flash,evosuite,ChatAssert,25,10,0.017,44,176,<0.001,49,30,0.042,<0.001
+qwen3.8-flash,llm_patch_free,Signature-Only,13,11,0.839,134,287,<0.001,27,27,1.000,0.013
+qwen3.8-flash,llm_patch_free,Vanilla LLM,16,10,0.327,158,115,0.011 (baseline),29,11,0.006,0.799
+qwen3.8-flash,llm_patch_free,Behavior-First,19,9,0.087,160,93,<0.001 (baseline),38,10,<0.001,0.660
+qwen3.8-flash,llm_patch_free,SHOULD-DO,12,8,0.503,163,130,0.061,27,12,0.024,0.800
+qwen3.8-flash,llm_patch_free,ChatAssert,32,4,<0.001,140,472,<0.001,62,5,<0.001,<0.001
+deepseek-v4-flash-0731,evosuite,Signature-Only,14,11,0.690,45,166,<0.001,30,35,0.620,<0.001
+deepseek-v4-flash-0731,evosuite,Vanilla LLM,16,10,0.327,49,102,<0.001,25,44,0.029 (baseline),0.364
+deepseek-v4-flash-0731,evosuite,Behavior-First,16,7,0.093,58,87,0.020,26,37,0.207,0.605
+deepseek-v4-flash-0731,evosuite,SHOULD-DO,20,9,0.061,43,120,<0.001,38,64,0.013 (baseline),0.197
+deepseek-v4-flash-0731,evosuite,ChatAssert,24,7,0.003,47,146,<0.001,37,15,0.003,<0.001
+deepseek-v4-flash-0731,llm_patch_free,Signature-Only,19,17,0.868,133,433,<0.001,32,31,1.000,<0.001
+deepseek-v4-flash-0731,llm_patch_free,Vanilla LLM,12,8,0.503,152,173,0.267,25,17,0.280,0.425
+deepseek-v4-flash-0731,llm_patch_free,Behavior-First,18,9,0.122,175,163,0.550,36,14,0.003,0.248
+deepseek-v4-flash-0731,llm_patch_free,SHOULD-DO,18,8,0.076,146,287,<0.001,35,33,0.904,0.023
+deepseek-v4-flash-0731,llm_patch_free,ChatAssert,38,5,<0.001,151,552,<0.001,64,8,<0.001,<0.001

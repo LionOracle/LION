@@ -1,235 +1,140 @@
-# Preparation
+# LION: Replication Package and Online Appendix
+
+Replication artifact and online appendix for **"LLM-Based Test Oracle Generation Augmented by Automated Test Intent Inference"**.
+
+- **Online Appendix Webpage (GitHub Pages / Static HTML):** [`docs/index.html`](docs/index.html) (`https://lionoracle.github.io/LION/`)
+- **Online Appendix PDF:** [`docs/Online_Appendix.pdf`](docs/Online_Appendix.pdf)
+
+---
+
+## Quick Display of All Experimental Results
+
+You can inspect all cross-model, patch-free, unbalanced, human-study, ablation, and statistical significance tables in one command (and optionally verify all 43,956 per-case evaluation records directly from `data/revision_records.tar.gz`):
+
+```bash
+python eval/revision_results.py --verify
 ```
+
+To print the original GPT-4o RQ1 and RQ3 ablation tables from `data/run_record.tar.gz` and `RQ3/ablation_run_record.tar.gz`:
+
+```bash
+tar -xzvf data/run_record.tar.gz -C data
+tar -xzvf RQ3/ablation_run_record.tar.gz -C RQ3
+cd eval
+python rq1.py
+python rq3.py
+```
+
+---
+
+## Artifact Map to Manuscript & Online Appendix
+
+| Paper / Online Appendix Section | Files in This Repository |
+| :--- | :--- |
+| **Online Appendix (Appendices A–D, Tables I–IX)** | [`docs/index.html`](docs/index.html), [`docs/Online_Appendix.pdf`](docs/Online_Appendix.pdf) |
+| **Prompt Templates (LION, 4 Controlled Baselines, Prefix Gen)** | [`src/template/`](src/template/) (`gen_intent.txt`, `gen_oracle.txt`, `vote_oracle.txt`, `exception_judge.txt`, `signature_only.txt`, `baseline_llm.txt`, `behavior_first.txt`, `should_do.txt`, `gen_prefix_patch_free.txt`, `gen_prefix_patch_informed.txt`) |
+| **Tables I–III & VII (GPT-4o RQ1 & RQ3 Ablations)** | `data/run_record.tar.gz`, `RQ3/ablation_run_record.tar.gz`, `eval/rq1.py`, `eval/rq3.py` |
+| **Table IV (Cross-Model Evaluation: Qwen3.8-flash & DeepSeek-V4-flash)** | `data/revision_summaries/cross_model_metrics.csv`, `data/revision_records.tar.gz` (`cross_model/`), `eval/revision_results.py` |
+| **Tables V & VI (Patch-Free Whole-Test & Cost Comparison)** | `data/revision_summaries/patch_free_whole_test.csv`, `data/revision_records.tar.gz` (`patch_free_baselines/`) |
+| **Table VIII & RQ2 Intent / Prefix Validity Summaries** | `RQ2/`, `data/revision_summaries/rq2_human_and_audit_summary.csv` |
+| **Online Appendix Table I (Paired McNemar & Fisher Tests)** | `data/revision_summaries/mcnemar_significance.csv` |
+| **Online Appendix Table II (Unbalanced 62,521 EvoSuite Estimates)** | `data/revision_summaries/unbalanced_62521_estimates.csv` |
+| **Online Appendix Tables V–VII & IX (Stage 1 Body, Stage 3, Fallback, Fig. 6)** | `data/revision_summaries/component_fallback_exception.csv`, `data/revision_summaries/javadoc_intervals.csv`, `data/revision_records.tar.gz` (`stage1_ablation/`) |
+| **GrowingBugs 100 Fixing-Commit Dates (UTC)** | `data/revision_summaries/growingbugs_100_fixing_commits.csv` |
+
+---
+
+## Environment Preparation
+
+```bash
 conda create -n LION python=3.9
 pip install -r requirements.txt
 ```
 
+- **Defects4J (v2.0.0):** https://github.com/rjust/defects4j
+- **GrowingBugs (v7.0, commit `a880ccb`):** https://github.com/liuhuigmail/GrowingBugRepository
 
-## Install Defects4J
-- See: https://github.com/rjust/defects4j
-- Install v2.0.0
+## Directory Structure
 
-## Install GrowingBugs
-- See: https://github.com/liuhuigmail/GrowingBugRepository
-- Install v7.0
-- Commit a880ccb, adding 100 new bugs
-
-
-# Directory Architecture
 ```text
 .
 ├── data
+│   ├── run_record.tar.gz                # GPT-4o RQ1 per-case records (Tables I-III)
+│   ├── revision_records.tar.gz          # Cross-model, patch-free TOGA/TOGLL, and Stage 1 ablation records
+│   └── revision_summaries/              # Clean summary CSVs for Tables IV-VIII & Online Appendix Tables I-IX
+├── docs
+│   ├── index.html                       # Static Online Appendix webpage (ready for GitHub Pages)
+│   ├── style.css
+│   └── Online_Appendix.pdf              # Standalone Online Appendix PDF
 ├── eval
-│   ├── rq1.py
-│   └── rq3.py
-├── README.md
-├── requirements.txt
-├── RQ1
-├── RQ2
+│   ├── revision_results.py              # One-click table display and 43,956-record verifier
+│   ├── rq1.py                           # Display script for GPT-4o RQ1 tables
+│   └── rq3.py                           # Display script for GPT-4o RQ3 ablation tables
+├── RQ1                                  # Defects4J / GrowingBugs test execution harness & TOGA runner
+├── RQ2                                  # 350 sampled RQ2 inputs, 3-rater scores, and ICC notebook
 ├── RQ3
+│   └── ablation_run_record.tar.gz       # GPT-4o RQ3 ablation records (Table VII)
 ├── src
-│   ├── ablation.py
-│   ├── baseline_llm.py
-│   ├── exception_judge.py
-│   ├── gen_oracle.py
-│   ├── gen_prefix_by_llm
-│   ├── get_intent.py
-│   ├── __init__.py
-│   ├── postprocess.py
-│   ├── processing.py
-│   ├── __pycache__
-│   ├── template
-│   ├── test.ipynb
-│   └── voter.py
-└── structure.txt
+│   ├── get_intent.py                    # LION Stage 1: Test Intent Inference (--signature-only supported)
+│   ├── gen_oracle.py                    # LION Stage 2: Assertion Generation (3 candidates, body hidden)
+│   ├── voter.py                         # LION Algorithm 1: Pairwise semantic-equivalence voting
+│   ├── exception_judge.py               # LION Stage 3: Exception Inference
+│   ├── baseline_llm.py                  # Controlled 3-sample baselines (vanilla / signature_only / behavior_first / should_do)
+│   ├── gen_prefix.py                    # LLM prefix generator (patch_free / patch_informed)
+│   ├── ablation.py                      # RQ3 component ablation runner
+│   ├── postprocess.py
+│   ├── processing.py
+│   └── template/                        # Prompt templates (.txt)
+├── requirements.txt
+└── README.md
 ```
 
-# Use LION to Generate oracles 
-requires configuring API-KEY (`src/.env`)
-```bash
-cd src
-# Generate Intent
-python get_intent.py work_dir
-# Generate oracle candidates and vote
-python gen_oracle.py work_dir
-python voter.py work_dir
-# Execute exception Inference 
-python exception_judge.py work_dir
-```
-* `work_dir` represents the working directory, which should include inputs.csv, meta.csv, context.csv
-
-* `inputs.csv`:
-Contains the focal method, test prefixes, and related input information used for generation.
-
-* `meta.csv`:
-Stores metadata of the test prefixes, such as test_name and project_id used during generation and analysis.
-
-* `context.csv`:
-Stores the class-level context of the focal method.
 ---
 
-# Reproduction
-## RQ1
-### Executing oracles generated by different methods
-* Datasets need to be prepared before running
-* All runtime data and results during the experiment are stored in `data/run_record.tar.gz`
-``` bash
-# generate oracles using LION and Baselines
+## Core Execution Steps
+
+Configure `OPENAI_API_KEY`, `OPENAI_API_BASE`, and optional `LLM_MODEL` (defaults to `gpt-4o-2024-11-20`; set to `qwen3.8-flash` or `deepseek-v4-flash-0731` for cross-model runs) in `src/.env`.
+
+Each `work_dir` contains `inputs.csv` (focal method, Javadoc, and stripped executable prefix), `meta.csv` (project, bug ID, and test name), and `context.csv` (enclosing class declarations).
+
+### 1. Run LION
+
+```bash
+cd src
+python get_intent.py <work_dir>
+python gen_oracle.py <work_dir>
+python voter.py <work_dir>
+python exception_judge.py <work_dir>
+```
+
+For the controlled Stage 1 focal-body ablation (providing only the focal method signature in Stage 1):
+
+```bash
+python get_intent.py <work_dir> --signature-only
+```
+
+### 2. Run Controlled Three-Sample Plain-LLM Baselines
+
+All four controlled baselines generate three independent samples and aggregate them with the same pairwise semantic-equivalence voter (`voter.py`, Algorithm 1):
+
+```bash
+cd src
+python baseline_llm.py <work_dir> vanilla          # or: signature_only | behavior_first | should_do
+python voter.py <work_dir>
+```
+
+### 3. Generate LLM Test Prefixes
+
+```bash
+cd src
+python gen_prefix.py <work_dir> patch_free         # or: patch_informed
+```
+
+### 4. Execute Generated Test Suites on Defects4J / GrowingBugs
+
+```bash
 tar -xzvf data/run_record.tar.gz -C data
 tar -xzvf RQ1/data/test_framework.tar.gz -C RQ1/data
 cd RQ1
-# run experiments for rq1_1 and rq1_2
 bash run_rq1_2.sh 4 1
-```
-
-### Display the comparison results with baselines
-* Alternatively, you can directly read our recorded run results from `data/run_record.tar.gz`
-* You can execute the following script to view the data statistics results.
-``` bash
-tar -xzvf data/run_record.tar.gz -C data
-cd eval
-python rq1.py
-```
-* Execution result
-```
-RQ1_1 Results: EvoSuite-Generated Test Prefixes
-Defects4J
-Method           BugFound         FPR   Precision    TP    FP    TN
-toga                   46      23.98%      35.60%    68   123   390
-togll                  18      43.77%      12.77%    36   246   316
-Vanilla_LLM            42      25.29%      32.83%    65   133   393
-LION                   54      21.24%      39.57%    74   113   419
-
-GrowingBugs
-Method           BugFound         FPR   Precision    TP    FP    TN
-toga                    5      23.23%      20.69%     6    23    76
-togll                   1      37.21%      31.91%    15    32    54
-Vanilla_LLM             4      32.18%      30.00%    12    28    59
-LION                    8      26.60%      32.43%    12    25    69
-
-RQ1_2 Results: LLM-Generated Test Prefixes
-Defects4J
-Method           BugFound         FPR   Precision    TP    FP    TN
-toga                   59      13.98%      27.92%   110   284  1747
-togll                  34      30.77%       5.86%    41   659  1483
-Vanilla_LLM           120      18.50%      38.82%   217   342  1507
-LION                  137      17.33%      44.12%   255   323  1541
-
-GrowingBugs
-Method           BugFound         FPR   Precision    TP    FP    TN
-toga                    7      13.21%      34.38%    11    21   138
-togll                   2      26.32%       8.16%     4    45   126
-Vanilla_LLM            10      25.52%      37.29%    22    37   108
-LION                   15      23.29%      45.16%    28    34   112
-```
-
-📦 Structure of `run_record.tar.gz`
-``` bash
-.
-├── bugfound_evo.csv
-├── bugfound_llm.csv
-├── d4j_evo_prefix
-├── d4j_llm_prefix
-├── gb_evo_prefix
-└── gb_llm_prefix
-```
-### Top-level files
-
-* `bugfound_evo.csv` and `bugfound_llm.csv`
-These two files summarize the bugs found by different approaches on two types of test prefixes (evosuite-based and LLM-based, respectively).
-
-
-### Top-level directories
-The four directories:
-* `d4j_evo_prefix`
-* `d4j_llm_prefix`
-* `gb_evo_prefix`
-* `gb_llm_prefix`
-
-correspond to different datasets (e.g., Defects4J and GrowingBugs) and different types of generated test prefixes (evosuite-based vs. LLM-based).
-
-Each of these directories contains four subdirectories:
-
-* `LION` (our approach)
-* `Vanilla_LLM` (baseline)
-* `toga` (baseline)
-* `togll` (baseline)
-
-Each subdirectory represents the results produced by a specific method on the corresponding dataset and prefix type.
-
-### Files inside each method directory
-
-Within each method directory (e.g., LION/), the main files and folders include:
-* `context.csv`:
-Stores the class-level context of the focal method.
-
-* `inputs.csv`:
-Contains the focal method, test prefixes, and related input information used for generation.
-
-* `intents.csv`:
-Stores the generated test intents.
-
-* `test_case_llm_v1.csv`, `test_case_llm_v2.csv`, `test_case_llm_v3.csv`:
-Store the complete generated test cases with oracles from three independent runs.
-
-* `*_generated/` (e.g., `togs_generated/`):
-Contains various intermediate records produced during test case execution.
-
-* `rq1.csv`:
-Stores the execution results of the generated test cases, used for answering RQ1.
-
-
-## RQ2
-Test intent Evaluation samples and evaluation results are stored in `RQ2`
-
-
-## RQ3
-### Display the ablation experiment results
-All runtime data and results during the experiment are stored in `RQ3/ablation_run_record.tar.gz`.
-
-You can execute the following script to view the data statistics results.
-``` bash
-tar -xzvf RQ3/ablation_run_record.tar.gz -C RQ3
-cd eval
-python rq3.py
-```
-* Execution result
-```
-RQ3 Results: Ablation Study
-EvoSuite-Generated Test Prefixes
-Method                     BugFound         FPR   Precision    TP    FP    TN
-LION                             62      22.04%      38.39%    86   138   488
-without_exception_inf            59      24.76%      34.60%    82   155   471
-without_intent_inf               43      25.20%      35.00%    84   156   463
-without_both                     41      26.66%      32.93%    81   165   454
-
-LLM-Generated Test Prefixes
-Method                     BugFound         FPR   Precision    TP    FP    TN
-LION                            152      17.76%      44.22%   283   357  1653
-without_exception_inf           149      18.11%      43.57%   281   364  1646
-without_intent_inf              142      22.77%      35.76%   260   467  1584
-without_both                    140      23.94%      34.53%   259   491  1560
-```
-
-### Manually rerun the ablation experiment 
-requires configuring API-KEY (`src/.env`)
-
-* Without Exception Inference
-``` bash
-# Generate Intent
-python get_intent.py work_dir
-# Generate oracle candidates and vote
-python gen_oracle.py work_dir
-python voter.py work_dir
-```
-* Without Intent Inference
-``` bash
-python -m ablation.get_oracle_candidates_no_intent work_dir
-python voter.py work_dir
-python -m ablation.get_exception_judgement_no_intent work_dir
-```
-* Without Both
-``` bash
-python -m ablation.get_oracle_candidates_no_intent work_dir
-python voter.py work_dir
 ```

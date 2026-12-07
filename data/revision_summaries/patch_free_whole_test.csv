@@ -1,0 +1,10 @@
+method,dataset,prefixes,bugs_found,fpr,precision,TP,FP,TN,cost_usd_per_test
+LLM Gen Whole Test,Defects4J,2599,54,16.52%,17.82%,85,392,1981,-
+Vanilla LLM (GPT-4o),Defects4J,2599,54,15.17%,19.91%,89,358,2002,0.0165
+LION (GPT-4o),Defects4J,2599,61,16.25%,20.54%,100,387,1995,0.0242
+LLM Gen Whole Test,GrowingBugs,206,1,17.55%,2.94%,1,33,155,-
+Vanilla LLM (GPT-4o),GrowingBugs,206,3,15.05%,9.68%,3,28,158,0.0165
+LION (GPT-4o),GrowingBugs,206,2,16.22%,9.09%,3,30,155,0.0242
+LLM Gen Whole Test,Total,2805,55,16.60%,16.83%,86,425,2136,-
+Vanilla LLM (GPT-4o),Total,2805,57,15.16%,19.17%,92,386,2160,0.0165
+LION (GPT-4o),Total,2805,63,16.25%,19.77%,103,418,2154,0.0242

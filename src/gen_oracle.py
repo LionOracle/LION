@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 query_llm = QueryLLM(
-    model='gpt-4o-2024-11-20', 
+    model=os.getenv('LLM_MODEL', 'gpt-4o-2024-11-20'), 
     api_key=os.getenv('OPENAI_API_KEY'), 
     api_base=os.getenv('OPENAI_API_BASE')
 )
@@ -49,7 +49,7 @@ def get_oracle(inputs_path, context_path, output_file, row_list, max_workers=8):
     error_list = []
     def process_row(index, row):
         focal_method = row['focal_method']
-        test_scenario = row['test_scenario']
+        test_scenario = row['test_intent'] if 'test_intent' in row and pd.notna(row['test_intent']) else row['test_scenario']
         javadoc = row['docstring']
         context = row['context']
         test_prefix = row['test_prefix_true']

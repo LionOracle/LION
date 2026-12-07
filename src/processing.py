@@ -110,7 +110,7 @@ class QueryLLM:
     
     def vote_oracle(self, template, test_prefix, test_case1, test_case2):
         prompt = PromptTemplate(
-            input_variables=["test_prefix", "test_case_1", "test_case2_"],
+            input_variables=["test_prefix", "test_case_1", "test_case_2"],
             template=template,
         )
         chain = prompt | self.llm
@@ -120,6 +120,14 @@ class QueryLLM:
             "test_case_2": test_case2,
         })
         return response_intent.content
+
+    def invoke_template(self, template, **kwargs):
+        prompt = PromptTemplate(
+            input_variables=list(kwargs.keys()),
+            template=template,
+        )
+        chain = prompt | self.llm
+        return ( chain.invoke(kwargs) ).content
     
     def is_Exception(self, template, test_prefix, test_intent, focal_method, javadoc):
         prompt = PromptTemplate(

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LION — Online Appendix &amp; Replication Package</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">LION · Online Appendix</a>
+      <nav class="nav-links">
+        <a href="#appendix-a">A. Significance Tests</a>
+        <a href="#appendix-b">B. Unbalanced Estimates</a>
+        <a href="#appendix-c">C. RQ2 &amp; Component Audits</a>
+        <a href="#appendix-d">D. Prompt Templates</a>
+        <a href="#commit-audit">GrowingBugs Dates</a>
+        <a class="btn-link" href="Online_Appendix.pdf" target="_blank" rel="noopener">PDF Appendix</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <div class="paper-header">
+      <div class="eyebrow">Online Appendix &amp; Replication Artifact</div>
+      <h1>LLM-Based Test Oracle Generation Augmented by Automated Test Intent Inference</h1>
+      <p class="authors">Zheng Ding, Yanjie Jiang, Yuxia Zhang, and Hui Liu</p>
+      <p class="header-summary">
+        This page provides the online appendix accompanying our manuscript, including full paired statistical significance tests across 43,956 evaluation records (Appendix&nbsp;A), stratified full-population estimates across all 62,521 EvoSuite prefixes (Appendix&nbsp;B), RQ2 bug-copying, paired buggy-vs.-fixed intent, component ablation, fallback, exception-inference, prefix-validity, and Javadoc-interval breakdowns (Appendix&nbsp;C), all prompt templates (Appendix&nbsp;D), and the 100-bug GrowingBugs fixing-commit audit.
+      </p>
+      <div class="action-row">
+        <a class="btn" href="Online_Appendix.pdf" target="_blank" rel="noopener">Download Online_Appendix.pdf</a>
+        <a class="btn btn-secondary" href="https://github.com/LionOracle/LION" target="_blank" rel="noopener">GitHub Replication Repository</a>
+      </div>
+    </div>
+
+    <section id="appendix-a" class="appendix-section">
+      <h2>Appendix A. Paired Statistical Significance Tests</h2>
+      <p class="sec-desc">
+        Table&nbsp;I reports two-sided paired exact McNemar's test results (BugFound, FP, and TP) and two-sided Fisher's exact test results (Precision) comparing LION against each baseline across all four active model&ndash;prefix settings (43,956 method&ndash;prefix evaluation records).
+      </p>
+      <div class="table-caption">Table I. Statistical Significance of LION Against Baselines Across All Four Settings</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left" rowspan="2">LION vs. Baseline</th>
+              <th class="center" colspan="2">BugFound</th>
+              <th class="center" colspan="2">False Positives (FP)</th>
+              <th class="center" colspan="2">True Positives (TP)</th>
+              <th rowspan="2">Prec. <em>p</em></th>
+            </tr>
+            <tr>
+              <th>L / B</th><th><em>p</em>-value</th>
+              <th>L / B</th><th><em>p</em>-value</th>
+              <th>L / B</th><th><em>p</em>-value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="8">(a) Qwen3.8-flash: EvoSuite-Generated Prefixes (858 prefixes, 166 distinct bugs)</td></tr>
+            <tr><td class="left">Signature-Only</td><td>21 / 17</td><td>0.627</td><td>36 / 171</td><td class="best">&lt;0.001***</td><td>42 / 37</td><td>0.653</td><td class="best">&lt;0.001***</td></tr>
+            <tr><td class="left">Vanilla LLM</td><td>20 / 10</td><td>0.099</td><td>45 / 103</td><td class="best">&lt;0.001***</td><td>36 / 34</td><td>0.905</td><td class="best">0.012*</td></tr>
+            <tr><td class="left">Behavior-First</td><td>20 / 4</td><td class="best">0.002**</td><td>53 / 54</td><td>1.000</td><td>38 / 49</td><td>0.284</td><td>0.679</td></tr>
+            <tr><td class="left">SHOULD-DO</td><td>18 / 7</td><td class="best">0.043*</td><td>50 / 66</td><td>0.163</td><td>34 / 50</td><td>0.101</td><td>1.000</td></tr>
+            <tr><td class="left">ChatAssert</td><td>25 / 10</td><td class="best">0.017*</td><td>44 / 176</td><td class="best">&lt;0.001***</td><td>49 / 30</td><td class="best">0.042*</td><td class="best">&lt;0.001***</td></tr>
+
+            <tr class="group-row"><td colspan="8">(b) Qwen3.8-flash: LLM-Generated Prefixes (Patch-Free, 2,805 prefixes, 390 distinct bugs)</td></tr>
+            <tr><td class="left">Signature-Only</td><td>13 / 11</td><td>0.839</td><td>134 / 287</td><td class="best">&lt;0.001***</td><td>27 / 27</td><td>1.000</td><td class="best">0.013*</td></tr>
+            <tr><td class="left">Vanilla LLM</td><td>16 / 10</td><td>0.327</td><td>158 / 115</td><td class="fav-base">0.011*&dagger;</td><td>29 / 11</td><td class="best">0.006**</td><td>0.799</td></tr>
+            <tr><td class="left">Behavior-First</td><td>19 / 9</td><td>0.087</td><td>160 / 93</td><td class="fav-base">&lt;0.001***&dagger;</td><td>38 / 10</td><td class="best">&lt;0.001***</td><td>0.660</td></tr>
+            <tr><td class="left">SHOULD-DO</td><td>12 / 8</td><td>0.503</td><td>163 / 130</td><td>0.061</td><td>27 / 12</td><td class="best">0.024*</td><td>0.800</td></tr>
+            <tr><td class="left">ChatAssert</td><td>32 / 4</td><td class="best">&lt;0.001***</td><td>140 / 472</td><td class="best">&lt;0.001***</td><td>62 / 5</td><td class="best">&lt;0.001***</td><td class="best">&lt;0.001***</td></tr>
+
+            <tr class="group-row"><td colspan="8">(c) DeepSeek-V4-flash: EvoSuite-Generated Prefixes (858 prefixes, 166 distinct bugs)</td></tr>
+            <tr><td class="left">Signature-Only</td><td>14 / 11</td><td>0.690</td><td>45 / 166</td><td class="best">&lt;0.001***</td><td>30 / 35</td><td>0.620</td><td class="best">&lt;0.001***</td></tr>
+            <tr><td class="left">Vanilla LLM</td><td>16 / 10</td><td>0.327</td><td>49 / 102</td><td class="best">&lt;0.001***</td><td>25 / 44</td><td class="fav-base">0.029*&dagger;</td><td>0.364</td></tr>
+            <tr><td class="left">Behavior-First</td><td>16 / 7</td><td>0.093</td><td>58 / 87</td><td class="best">0.020*</td><td>26 / 37</td><td>0.207</td><td>0.605</td></tr>
+            <tr><td class="left">SHOULD-DO</td><td>20 / 9</td><td>0.061</td><td>43 / 120</td><td class="best">&lt;0.001***</td><td>38 / 64</td><td class="fav-base">0.013*&dagger;</td><td>0.197</td></tr>
+            <tr><td class="left">ChatAssert</td><td>24 / 7</td><td class="best">0.003**</td><td>47 / 146</td><td class="best">&lt;0.001***</td><td>37 / 15</td><td class="best">0.003**</td><td class="best">&lt;0.001***</td></tr>
+
+            <tr class="group-row"><td colspan="8">(d) DeepSeek-V4-flash: LLM-Generated Prefixes (Patch-Free, 2,805 prefixes, 390 distinct bugs)</td></tr>
+            <tr><td class="left">Signature-Only</td><td>19 / 17</td><td>0.868</td><td>133 / 433</td><td class="best">&lt;0.001***</td><td>32 / 31</td><td>1.000</td><td class="best">&lt;0.001***</td></tr>
+            <tr><td class="left">Vanilla LLM</td><td>12 / 8</td><td>0.503</td><td>152 / 173</td><td>0.267</td><td>25 / 17</td><td>0.280</td><td>0.425</td></tr>
+            <tr><td class="left">Behavior-First</td><td>18 / 9</td><td>0.122</td><td>175 / 163</td><td>0.550</td><td>36 / 14</td><td class="best">0.003**</td><td>0.248</td></tr>
+            <tr><td class="left">SHOULD-DO</td><td>18 / 8</td><td>0.076</td><td>146 / 287</td><td class="best">&lt;0.001***</td><td>35 / 33</td><td>0.904</td><td class="best">0.023*</td></tr>
+            <tr><td class="left">ChatAssert</td><td>38 / 5</td><td class="best">&lt;0.001***</td><td>151 / 552</td><td class="best">&lt;0.001***</td><td>64 / 8</td><td class="best">&lt;0.001***</td><td class="best">&lt;0.001***</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">
+        <em>Notes:</em> <strong>L / B</strong> reports paired disagreements where only LION (L) vs. only the baseline (B) detects the bug, produces an FP, or produces a TP. Lower FP favors LION. Shaded <strong>bold</strong> cells indicate statistically significant improvements in favor of LION, whereas <em>italic</em>&dagger; indicates the baseline is significantly favored. Significance: *<em>p</em>&lt;0.05, **<em>p</em>&lt;0.01, ***<em>p</em>&lt;0.001.
+      </div>
+    </section>
+
+    <section id="appendix-b" class="appendix-section">
+      <h2>Appendix B. Full-Population Unbalanced EvoSuite Estimates</h2>
+      <p class="sec-desc">
+        Table&nbsp;II details the full-population estimates across all 62,521 EvoSuite prefixes (44,339 Defects4J + 18,182 GrowingBugs, comprising 429 triggering and 62,092 non-triggering prefixes), retaining all measured TPs and scaling measured non-triggering FP and TN rates per dataset onto the full non-triggering pool with 10,000 stratified bootstrap resamples.
+      </p>
+      <div class="table-caption">Table II. Estimated Unbalanced Performance Across All 62,521 EvoSuite Prefixes</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Model</th>
+              <th class="left">Method</th>
+              <th>TP</th>
+              <th>Est. FP</th>
+              <th>Est. TN</th>
+              <th>Est. Prec. (95% CI)</th>
+              <th>Est. FPR (95% CI)</th>
+              <th>Bugs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">&mdash;</td><td class="left">TOGA</td><td>74</td><td>14,205</td><td>47,832</td><td>0.52% [0.44, 0.63]</td><td>22.90% [18.73, 27.24]</td><td>51</td></tr>
+            <tr><td class="left">&mdash;</td><td class="left">TOGLL</td><td>51</td><td>20,317</td><td>41,876</td><td>0.25% [0.22, 0.29]</td><td>32.67% [28.06, 37.48]</td><td>19</td></tr>
+            <tr class="sep-top"><td class="left">Qwen3.8-flash</td><td class="left"><strong>LION</strong></td><td>89</td><td>7,775</td><td>52,676</td><td>1.13% [0.88, 1.54]</td><td>12.86% [9.45, 16.58]</td><td class="best">56</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">Signature-Only</td><td>84</td><td>18,801</td><td>38,423</td><td>0.44% [0.38, 0.53]</td><td>32.85% [27.75, 38.17]</td><td>52</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">Vanilla LLM</td><td>87</td><td>9,932</td><td>46,648</td><td>0.87% [0.71, 1.10]</td><td>17.55% [13.92, 21.53]</td><td>46</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">Behavior-First</td><td>100</td><td>7,579</td><td>53,480</td><td>1.30% [1.01, 1.75]</td><td>12.41% [9.20, 15.96]</td><td>40</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">SHOULD-DO</td><td>105</td><td class="best">7,355</td><td>52,866</td><td class="best">1.41% [1.12, 1.88]</td><td class="best">12.21% [9.15, 15.40]</td><td>45</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">ChatAssert</td><td>70</td><td>17,054</td><td>39,374</td><td>0.41% [0.35, 0.49]</td><td>30.22% [25.16, 35.49]</td><td>41</td></tr>
+            <tr class="sep-top"><td class="left">DeepSeek-V4-flash</td><td class="left"><strong>LION</strong></td><td>74</td><td class="best">8,259</td><td>51,921</td><td class="best">0.89% [0.69, 1.20]</td><td class="best">13.72% [10.12, 17.75]</td><td class="best">53</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Signature-Only</td><td>79</td><td>17,369</td><td>40,946</td><td>0.45% [0.39, 0.54]</td><td>29.78% [24.94, 34.95]</td><td>50</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Vanilla LLM</td><td>93</td><td>13,304</td><td>45,217</td><td>0.69% [0.58, 0.87]</td><td>22.73% [18.16, 27.43]</td><td>47</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Behavior-First</td><td>85</td><td>9,515</td><td>50,451</td><td class="best">0.89% [0.70, 1.18]</td><td>15.87% [11.88, 19.99]</td><td>44</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">SHOULD-DO</td><td>100</td><td>14,276</td><td>43,511</td><td>0.70% [0.58, 0.86]</td><td>24.70% [20.08, 29.54]</td><td>42</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">ChatAssert</td><td>52</td><td>15,604</td><td>45,008</td><td>0.33% [0.28, 0.41]</td><td>25.74% [21.03, 30.59]</td><td>36</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="appendix-c" class="appendix-section">
+      <h2>Appendix C. RQ2 Audits, Component Ablations, Fallback, Exception, Validity, and Javadoc Intervals</h2>
+      <p class="sec-desc">
+        Tables&nbsp;III&ndash;IX report the detailed breakdowns referenced in Sections&nbsp;V-F, V-G, and V-H of the main paper.
+      </p>
+
+      <div class="table-caption">Table III. Audit of Stage 1 Bug-Copying Across the 350 Sampled RQ2 Cases</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Model</th>
+              <th>Bug-Copying (All 350)</th>
+              <th>On Patched (<em>n</em> = 281)</th>
+              <th>Propagated to Oracle</th>
+              <th>Execution Outcomes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">GPT-4o</td><td>15 / 350 (4.29%)</td><td>15 / 281 (5.34%)</td><td>12 / 15 (80.00%)</td><td>11 FN, 3 FP, 1 TP</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td>23 / 350 (6.57%)</td><td>23 / 281 (8.19%)</td><td>21 / 23 (91.30%)</td><td>20 FN, 2 FP, 1 TN</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td>38 / 350 (10.86%)</td><td>32 / 281 (11.39%)</td><td>32 / 38 (84.21%)</td><td>32 FN, 3 TP, 3 TN</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-caption">Table IV. Paired Buggy-vs.-Fixed Intent Agreement and Downstream Oracle Outcomes</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Model</th>
+              <th class="left">Intent / Subgroup</th>
+              <th>Cases</th>
+              <th>TP</th>
+              <th>FP</th>
+              <th>TN</th>
+              <th>FN</th>
+              <th>Prec. / FPR</th>
+              <th>Bugs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">All Combined (Buggy Intent)</td><td>350</td><td>121</td><td>34</td><td>144</td><td>42</td><td>78.06% / 19.10%</td><td>81</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">All Combined (Fixed Intent)</td><td>350</td><td class="best">154</td><td class="best">25</td><td>141</td><td>17</td><td class="best">86.03% / 15.06%</td><td class="best">95</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">Consistent Core (<em>same</em>)</td><td>248 (70.86%)</td><td>96 vs. 101</td><td>15 vs. 14</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">Conflicting (<em>conflict</em>)</td><td>37 (10.57%)</td><td>7 vs. 29</td><td>4 vs. 4</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">One-Sided / Both Unspecified</td><td>44 / 21</td><td>18 vs. 24</td><td>15 vs. 7</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr class="sep-top"><td class="left">DeepSeek-V4-flash</td><td class="left">All Combined (Buggy Intent)</td><td>350</td><td>121</td><td class="best">27</td><td>146</td><td>42</td><td>81.76% / <strong>15.61%</strong></td><td>82</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">All Combined (Fixed Intent)</td><td>350</td><td class="best">151</td><td>32</td><td>131</td><td>24</td><td><strong>82.51%</strong> / 19.63%</td><td class="best">100</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Consistent Core (<em>same</em>)</td><td>272 (77.71%)</td><td>106 vs. 108</td><td>16 vs. 23</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Conflicting (<em>conflict</em>)</td><td>39 (11.14%)</td><td>6 vs. 28</td><td>6 vs. 5</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">One-Sided / Both Unspecified</td><td>22 / 17</td><td>9 vs. 15</td><td>5 vs. 4</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">
+        <em>Notes:</em> Remaining cases out of 350 failed to compile (9 vs. 13 on Qwen3.8-flash, and 14 vs. 12 on DeepSeek-V4-flash). Buggy- and fixed-version intents share 75 bugs (75/95 = 78.95%) on Qwen3.8-flash and 76 bugs (76/100 = 76.00%) on DeepSeek-V4-flash, plus 6 buggy-only bugs on each model. Among pairs where both intents state a concrete expected outcome (<em>n</em> = 285 on Qwen3.8-flash and <em>n</em> = 311 on DeepSeek-V4-flash), agreement reaches 87.02% (248/285) and 87.46% (272/311).
+      </div>
+
+      <div class="table-caption">Table V. Controlled Stage 1 Focal-Body Ablation on 734 Defects4J EvoSuite Prefixes</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Model</th>
+              <th class="left">Stage 1 Input</th>
+              <th>TP</th>
+              <th>FP</th>
+              <th>TN</th>
+              <th>Prec.</th>
+              <th>FPR</th>
+              <th>Bugs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">Full Body (LION)</td><td>78</td><td class="best">79</td><td>402</td><td class="best">49.68%</td><td class="best">16.42%</td><td class="best">50</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">Signature Only</td><td>81</td><td>84</td><td>406</td><td>49.09%</td><td>17.14%</td><td>49</td></tr>
+            <tr class="sep-top"><td class="left">DeepSeek-V4-flash</td><td class="left">Full Body (LION)</td><td>66</td><td class="best">81</td><td>405</td><td class="best">44.90%</td><td class="best">16.67%</td><td>46</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Signature Only</td><td>64</td><td>102</td><td>398</td><td>38.55%</td><td>20.40%</td><td class="best">48</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-caption">Table VI. Standalone Evaluation of Stage 3 Exception Inference</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Model</th>
+              <th class="left">Dataset</th>
+              <th>Cases</th>
+              <th>TP / FP / TN / FN</th>
+              <th>Acc.</th>
+              <th>Rem.P</th>
+              <th>Rem.R</th>
+              <th>F1</th>
+              <th>Ret.P</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Defects4J</td><td>60</td><td>2 / 16 / 38 / 4</td><td>66.67%</td><td>11.11%</td><td>33.33%</td><td>16.67%</td><td>90.48%</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">GrowingBugs</td><td>7</td><td>0 / 2 / 5 / 0</td><td>71.43%</td><td>0.00%</td><td>&mdash;</td><td>0.00%</td><td>100.00%</td></tr>
+            <tr class="sep-top"><td class="left">Qwen3.8-flash</td><td class="left">Defects4J</td><td>114</td><td>6 / 15 / 88 / 5</td><td>82.46%</td><td>28.57%</td><td>54.55%</td><td>37.50%</td><td>94.62%</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">GrowingBugs</td><td>16</td><td>0 / 6 / 8 / 2</td><td>50.00%</td><td>0.00%</td><td>0.00%</td><td>0.00%</td><td>80.00%</td></tr>
+            <tr class="total-row"><td class="left">All</td><td class="left">Total</td><td>197</td><td>8 / 39 / 139 / 11</td><td>74.62%</td><td>17.02%</td><td>42.11%</td><td>24.24%</td><td>92.67%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">
+        <em>Notes:</em> Positive class = &ldquo;should remove&rdquo; the expected-exception wrapper (18 of 215 triggered cases could not be verified: 13 compilation errors, 1 timeout, and 4 unclear contracts). <strong>Rem.P</strong>/<strong>Rem.R</strong> denote precision/recall for removing expected-exception wrappers, and <strong>Ret.P</strong> denotes accuracy among kept expected-exception oracles (TN / (TN + FN)).
+      </div>
+
+      <div class="table-caption">Table VII. Algorithm 1 Fallback Rate and Measured Contribution Across All Eight LION Configurations</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Model</th>
+              <th class="left">Prefix Source</th>
+              <th class="left">Dataset</th>
+              <th>Total</th>
+              <th>Fallback</th>
+              <th>Rate</th>
+              <th>FB TP / FP</th>
+              <th>Prec. (All)</th>
+              <th>Prec. (Excl.)</th>
+              <th>Bugs (All / Excl.)</th>
+              <th>FB-Only</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">EvoSuite</td><td class="left">Defects4J</td><td>734</td><td>67</td><td>9.13%</td><td>4 / 0</td><td>44.90%</td><td>43.36%</td><td>46 / 44</td><td>2</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">EvoSuite</td><td class="left">GrowingBugs</td><td>124</td><td>14</td><td>11.29%</td><td>1 / 0</td><td>28.57%</td><td>25.93%</td><td>7 / 6</td><td>1</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">LLM (Patch-Free)</td><td class="left">Defects4J</td><td>2,599</td><td>144</td><td>5.54%</td><td>0 / 0</td><td>23.83%</td><td>23.83%</td><td>62 / 62</td><td>0</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">LLM (Patch-Free)</td><td class="left">GrowingBugs</td><td>206</td><td>19</td><td>9.22%</td><td>2 / 0</td><td>6.45%</td><td>0.00%</td><td>2 / 0</td><td>2</td></tr>
+            <tr class="sep-top"><td class="left">Qwen3.8-flash</td><td class="left">EvoSuite</td><td class="left">Defects4J</td><td>734</td><td>73</td><td>9.95%</td><td>2 / 0</td><td>49.68%</td><td>49.03%</td><td>50 / 50</td><td>0</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">EvoSuite</td><td class="left">GrowingBugs</td><td>124</td><td>16</td><td>12.90%</td><td>0 / 0</td><td>45.83%</td><td>45.83%</td><td>6 / 6</td><td>0</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">LLM (Patch-Free)</td><td class="left">Defects4J</td><td>2,599</td><td>197</td><td>7.58%</td><td>2 / 0</td><td>25.19%</td><td>24.81%</td><td>56 / 54</td><td>2</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">LLM (Patch-Free)</td><td class="left">GrowingBugs</td><td>206</td><td>6</td><td>2.91%</td><td>0 / 0</td><td>8.33%</td><td>8.33%</td><td>2 / 2</td><td>0</td></tr>
+            <tr class="total-row"><td class="left">Total</td><td class="left">All</td><td class="left">All</td><td>7,326</td><td>536</td><td>7.32%</td><td>11 / 0</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>7&dagger;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">
+        <em>Notes:</em> &dagger;7 fallback-only bug detections summed across the eight configurations (7 distinct bugs in union, including 3 not found without fallback in any configuration). By prefix source, fallback occurs on 9.91% (170/1,716) of EvoSuite runs and 6.52% (366/5,610) of patch-free LLM-prefix runs.
+      </div>
+
+      <div class="table-caption">Table VIII. Prefix Semantic Validity and Intent Deviation Summary Across the 350 RQ2 Cases</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Category</th>
+              <th>Count</th>
+              <th>Share</th>
+              <th class="left">Observed Impact / Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">Semantically Valid Prefixes</td><td>311</td><td>88.86%</td><td class="left wrap">Score &ge; 4: 280 (90.03%), 27 FP, 126 TN (17.65% FPR), 142 TP, 95 distinct bugs</td></tr>
+            <tr><td class="left">Semantically Invalid Prefixes</td><td>39</td><td>11.14%</td><td class="left wrap">Score &ge; 4: 35 (89.74%), 4 FP, 12 TN (25.00% FPR), 9 TP, 8 bugs (1 shared: JacksonDatabind-15)</td></tr>
+            <tr class="group-row"><td colspan="4">Breakdown of the 39 Semantically Invalid Prefixes</td></tr>
+            <tr><td class="left">&emsp;Erroneous precondition assumption</td><td>14</td><td>35.90%</td><td class="left wrap">Assumes a violated precondition holds</td></tr>
+            <tr><td class="left">&emsp;Omitted key constraint</td><td>10</td><td>25.64%</td><td class="left wrap">Drops essential input or state constraints</td></tr>
+            <tr><td class="left">&emsp;Faithful description of prefix</td><td>10</td><td>25.64%</td><td class="left wrap">Accurately reflects prefix conditions without distortion</td></tr>
+            <tr><td class="left">&emsp;Description of unexecuted behavior</td><td>5</td><td>12.82%</td><td class="left wrap">Describes steps never executed by the prefix</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-caption">Table IX. Performance Across Javadoc Length Intervals Corresponding to Fig. 6 of the Main Paper</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left" rowspan="2">Interval (chars)</th>
+              <th rowspan="2">Prefixes</th>
+              <th class="center" colspan="3">LION</th>
+              <th class="center" colspan="3">Vanilla LLM</th>
+              <th class="center" colspan="3">TOGA</th>
+              <th class="center" colspan="3">TOGLL</th>
+            </tr>
+            <tr>
+              <th>Bugs</th><th>TP / FP</th><th>Prec.</th>
+              <th>Bugs</th><th>TP / FP</th><th>Prec.</th>
+              <th>Bugs</th><th>TP / FP</th><th>Prec.</th>
+              <th>Bugs</th><th>TP / FP</th><th>Prec.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">0</td><td>824</td><td class="best">42</td><td>75 / 116</td><td class="best">39.27%</td><td>39</td><td>62 / 117</td><td>34.64%</td><td>22</td><td>31 / 98</td><td>24.03%</td><td>9</td><td>14 / 242</td><td>5.47%</td></tr>
+            <tr><td class="left">1&ndash;200</td><td>941</td><td class="best">55</td><td>109 / 141</td><td>43.60%</td><td>45</td><td>104 / 133</td><td class="best">43.88%</td><td>28</td><td>58 / 93</td><td>38.41%</td><td>17</td><td>49 / 279</td><td>14.94%</td></tr>
+            <tr><td class="left">201&ndash;400</td><td>665</td><td class="best">49</td><td>84 / 97</td><td class="best">46.41%</td><td>38</td><td>71 / 96</td><td>42.51%</td><td>28</td><td>44 / 75</td><td>36.97%</td><td>12</td><td>16 / 187</td><td>7.88%</td></tr>
+            <tr><td class="left">401&ndash;600</td><td>326</td><td class="best">22</td><td>42 / 56</td><td class="best">42.86%</td><td>19</td><td>30 / 73</td><td>29.13%</td><td>14</td><td>33 / 64</td><td>34.02%</td><td>7</td><td>8 / 95</td><td>7.77%</td></tr>
+            <tr><td class="left">601&ndash;800</td><td>171</td><td class="best">10</td><td>16 / 26</td><td class="best">38.10%</td><td>9</td><td>14 / 25</td><td>35.90%</td><td>3</td><td>4 / 30</td><td>11.76%</td><td>3</td><td>3 / 64</td><td>4.48%</td></tr>
+            <tr><td class="left">&ge;801</td><td>419</td><td class="best">28</td><td>43 / 59</td><td class="best">42.16%</td><td>18</td><td>35 / 96</td><td>26.72%</td><td>14</td><td>25 / 91</td><td>21.55%</td><td>6</td><td>6 / 125</td><td>4.58%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="appendix-d" class="appendix-section">
+      <h2>Appendix D. Prompt Templates</h2>
+      <p class="sec-desc">
+        All four controlled plain-LLM baselines issue three independent generation calls and select a consensus assertion using the same pairwise semantic-equivalence voting procedure (Algorithm&nbsp;1) as LION. Click any card below to inspect or copy the exact prompt template archived in <code>src/template/</code>.
+      </p>
+      <div class="prompt-grid">
+        <details class="prompt-card" open>
+  <summary><span>LION Stage 1: Test Intent Inference</span><span class="prompt-meta">src/template/gen_intent.txt</span></summary>
+  <div class="prompt-body">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    <pre># Role
+You are an expert in software testing. 
+# Task
+There is now a test intent inference task.
+Please infer the test intent based on the javadoc comment(if have), the focal method, 
+and the context of the focal test class for the test prefix.
+
+# Requirement:
+The test intent mainly includes the following three aspects at a conceptual level:
+1. What behavior the test is exercising.
+2. Which objects are involved and what their roles are.
+3. What the high-level goal or purpose of this test is.
+Focus on what the code SHOULD DO (based on Javadoc or standard coding conventions) not what the potentially buggy code ACTUALLY DOES.
+
+# Contextual Information
+Test prefix:
+{test_prefix}
+
+Focal_method and javadoc comments:
+{javadoc}
+{focal_method}
+
+Under Test class context:
+{context}
+
+# Output Format
+The answer should include the test intent and category in plaintext block, such as: 
+```plaintext
+Test intent:
+Category: 
+```</pre>
+  </div>
+</details><details class="prompt-card">
+  <summary><span>LION Stage 2: Intent-Guided Assertion Generation (Focal Body Hidden)</span><span class="prompt-meta">src/template/gen_oracle.txt</span></summary>
+  <div class="prompt-body">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    <pre># Role
+You are now an Oracle generation expert.
+# Task
+Please generate the Oracle for this Test Prefix and Focal method, based on the test intent, javadoc comments(if have), context of the under test class.
+The generated Oracle mainly falls into one of two categories: assert statements or exception(@Test(expected=Exception.class)).
+Attention : If you need to generate an assert statement, it&#x27;s best to generate only one assert statement for the test prefix, if needed, multiple assert statements can also be generated.
+
+# Requirements
+Keep the structure of the test prefix unchanged and follow the format of JUnit4. JDK version 8. 
+
+# Output
+Return the test case with the test prefix completed, enclosed in a Java block, such as:
+```java
+@Test
+public void test_xx_x() throws Exception {{
+// Complete test case
+}}
+```
+Test Intent:
+{test_intent}
+
+
+Test Prefix:
+{test_prefix}
+
+Focal method and javadoc comments:
+{javadoc}
+{method_signature}
+
+Context of the under test class:
+{context}</pre>
+  </div>
+</details><details class="prompt-card">
+  <summary><span>LION Algorithm 1: Pairwise Semantic-Equivalence Voter</span><span class="prompt-meta">src/template/vote_oracle.txt</span></summary>
+  <div class="prompt-body">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    <pre>Now there is a judgment task.
+Now there are two versions of complete test cases generated with the same test prefix. Please determine if the Oracles of these two test cases are semantically equivalent. 
+If the Oracles are equivalent, please return Yes.
+If the Oracles are not equivalent, please return No.
+
+Return results in the following format:
+Therefore, it should be: &lt; Yes | No &gt;
+
+Test Prefix:
+{test_prefix}
+
+Two versions of complete test cases:
+TestCase_1:
+{test_case_1}
+
+TestCase_2:
+{test_case_2}</pre>
+  </div>
+</details><details class="prompt-card">
+  <summary><span>LION Stage 3: Exception Inference</span><span class="prompt-meta">src/template/exception_judge.txt</span></summary>
+  <div class="prompt-body">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    <pre># Role
+You are a Java Code Reliability Auditor.
+# Task
+Please use the given information: focal method, javadoc comments(if have), test prefix, test intent.
+Your task is to determine whether the test prefix will trigger an Unexpected exceptions during actual execution. 
+
+# Definition: What is an &quot;Unexpected Exception&quot;?
+Unexpected exception: An unexpected exception was thrown due to errors, crashes, or logical issues in the Focal Method.
+
+# Judgment Logic (Binary Classification)
+
+###  Return Yes (Unexpected Exception) in any of the following situations:
+Trigger: An exception ACTUALLY occurs during execution and it is wrong.
+1.  Runtime Crashes:
+    The code execution terminates with an unchecked exception.
+    Reasoning: The code blindly operated on invalid data without checking it first.
+2.  Logic Violation (The &quot;Wrong&quot; Reject):
+    * The current input is valid,  but the code **actively throws** an exception.
+    * *Reasoning:* The implementation overly restricts valid inputs, preventing the expected functionality.
+
+### Return No: 
+If it does not fall into the above cases, please return NO.
+
+
+# Output Format
+Return results in the following format:
+Therefore, this test will throw an Unexpected exception: Yes | No
+
+Test Intent:
+{test_intent}
+
+Test Prefix:
+{test_prefix}
+
+Focal method and javadoc comments:
+{javadoc}
+{focal_method}</pre>
+  </div>
+</details><details class="prompt-card" open>
+  <summary><span>Controlled Baseline 1: Signature-Only (3 Samples + Algorithm 1 Voting)</span><span class="prompt-meta">src/template/signature_only.txt</span></summary>
+  <div class="prompt-body">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    <pre>You are a Java unit test oracle generation assistant.
+
+Complete the given test prefix with an oracle for the focal method.
+Use a JUnit 4 assertion or an expected exception (@Test(expected = Exception.class)).
+Preserve all statements in the test prefix. Use Java 8 and JUnit 4.
+Use only the supplied code and documentation.
+Return only the completed test method in a single Java code block.
+
+Test prefix:
+{test_prefix}
+
+Focal method signature:
+{method_signature}
+
+Javadoc:
+{javadoc}
+
+Class context:
+{context}</pre>
+  </div>
+</details><details class="prompt-card">
+  <summary><span>Controlled Baseline 2: Vanilla LLM (3 Samples + Algorithm 1 Voting)</span><span class="prompt-meta">src/template/baseline_llm.txt</span></summary>
+  <div class="prompt-body">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    <pre># Role
+You are now an Oracle generation expert.
+# Task
+Based on the give test prefix, the focal method (with Javadoc if available), and class context, 
+generate an Oracle for the test prefix that exposes potential bugs in the focal method.
+
+# Requirement
+The generated Oracle mainly falls into two categories: assert statements or expected exception(@Test(expected=Exception.class)).
+Attention : If you need to generate an assert statement, it&#x27;s best to generate only one assert statement for the test prefix, if needed, multiple assert statements can also be generated.
+Keep the structure of the test prefix unchanged and follow the format of JUnit4. JDK version 8. 
+Return the test case with the test prefix completed, enclosed in a Java block, such as:
+```java
+@Test
+public void test_xx_x() throws Exception {{
+// Complete test case
+}}
+```
+
+Test Prefix:
+{test_prefix}
+
+Focal method and javadoc comments:
+{javadoc}
+{focal_method}
+
+Context of the under test class:
+{context}</pre>
+  </div>
+</details><details class="prompt-card">
+  <summary><span>Controlled Baseline 3: Behavior-First (3 Samples + Algorithm 1 Voting)</span><span class="prompt-meta">src/template/behavior_first.txt</span></summary>
+  <div class="prompt-body">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    <pre>You are a Java unit test oracle generation assistant.
+
+First briefly describe the expected behavior of the focal method.
+Then, based on that description, complete the given test prefix with a JUnit 4 assertion or an expected exception (@Test(expected = Exception.class)).
+Preserve all statements in the test prefix. Use Java 8 and JUnit 4.
+Use only the supplied code and documentation.
+
+Return one brief description of the focal method&#x27;s expected behavior in a plaintext code block, followed by the completed test method in a single Java code block.
+
+Test prefix:
+{test_prefix}
+
+Focal method:
+{focal_method}
+
+Javadoc:
+{javadoc}
+
+Class context:
+{context}</pre>
+  </div>
+</details><details class="prompt-card">
+  <summary><span>Controlled Baseline 4: SHOULD-DO (3 Samples + Algorithm 1 Voting)</span><span class="prompt-meta">src/template/should_do.txt</span></summary>
+  <div class="prompt-body">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    <pre>You are a Java unit test oracle generation assistant.
+
+Complete the test prefix with a JUnit 4 oracle based on what the focal method SHOULD DO (based on Javadoc or standard coding conventions) rather than what the potentially buggy implementation ACTUALLY DOES.
+Preserve all statements in the test prefix. Use Java 8 and JUnit 4.
+Return the completed test method in a single Java code block.
+
+Test prefix:
+{test_prefix}
+
+Focal method:
+{focal_method}
+
+Javadoc:
+{javadoc}
+
+Class context:
+{context}</pre>
+  </div>
+</details><details class="prompt-card">
+  <summary><span>LLM Prefix Generation (Patch-Free / Whole-Test Setting)</span><span class="prompt-meta">src/template/gen_prefix_patch_free.txt</span></summary>
+  <div class="prompt-body">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    <pre>You are a Java unit testing expert.
+
+Given the focal method, its Javadoc comments (if available), and the enclosing class context, generate JUnit 4 unit tests (JDK 8) that thoroughly exercise the focal method&#x27;s normal behaviors, boundary conditions, and exceptional inputs.
+Return each complete JUnit 4 test method enclosed in a Java code block.
+
+Focal method:
+{focal_method}
+
+Javadoc:
+{javadoc}
+
+Class context:
+{context}</pre>
+  </div>
+</details><details class="prompt-card">
+  <summary><span>LLM Prefix Generation (Patch-Informed RQ1-2 Setting)</span><span class="prompt-meta">src/template/gen_prefix_patch_informed.txt</span></summary>
+  <div class="prompt-body">
+    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+    <pre>You are a Java unit testing expert.
+
+Given the buggy focal method, the developer-provided bug-fixing patch, Javadoc comments (if available), and the enclosing class context, generate JUnit 4 unit tests (JDK 8) that exercise the patched behavior so as to differentiate the buggy version from the fixed implementation.
+Return each complete JUnit 4 test method enclosed in a Java code block.
+
+Focal method (buggy version):
+{focal_method}
+
+Developer patch:
+{patch}
+
+Javadoc:
+{javadoc}
+
+Class context:
+{context}</pre>
+  </div>
+</details>
+      </div>
+    </section>
+
+    <section id="commit-audit" class="appendix-section">
+      <h2>GrowingBugs 100-Bug Fixing-Commit Date Audit</h2>
+      <p class="sec-desc">
+        Fixing-commit dates across all 100 sampled GrowingBugs defects span <code>2006-08-07</code> (<code>Fileupload-1</code>) to <code>2024-06-07</code> (<code>AaltoXml-13</code>). Exactly 95 of the 100 fixing commits predate October&nbsp;2023, and all 5 commits from 2024 failed prefix generation (<code>generation_status = fail</code>). The complete CSV is archived at <code>data/revision_summaries/growingbugs_100_fixing_commits.csv</code>.
+      </p>
+      <div class="filter-bar">
+        <input type="text" id="gbFilter" placeholder="Filter by bug ID, date, or status..." oninput="filterGB()">
+      </div>
+      <div class="scroll-table">
+        <table id="gbTable">
+          <thead>
+            <tr>
+              <th class="left">Bug ID</th>
+              <th class="left">Commit Date (UTC)</th>
+              <th class="left">Fixing Commit</th>
+              <th class="left">Prefix Status</th>
+              <th class="left">Commit Subject</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class='left'>AaltoXml-10</td><td class='left'>2015-02-24</td><td class='left'><a href="https://github.com/FasterXML/aalto-xml/commit/31da778078ca3624abe46673529e50b4d41c327c" target="_blank" rel="noopener">31da778078</a></td><td class='left'>pass</td><td class='left wrap'>Fix #26</td></tr>
+<tr><td class='left'>AaltoXml-11</td><td class='left'>2018-03-28</td><td class='left'><a href="https://github.com/FasterXML/aalto-xml/commit/0a82dc3762476f1faa1a2b75b688611435963058" target="_blank" rel="noopener">0a82dc3762</a></td><td class='left'>pass</td><td class='left wrap'>Merge pull request #54 from dmolesUC3/master</td></tr>
+<tr><td class='left'>AaltoXml-12</td><td class='left'>2024-06-07</td><td class='left'><a href="https://github.com/FasterXML/aalto-xml/commit/066d4567b0af4099c897067c8ab3368b62ce447e" target="_blank" rel="noopener">066d4567b0</a></td><td class='left'>fail</td><td class='left wrap'> Fix #91: handle split-buffary surrogate for comments as well (#92)</td></tr>
+<tr><td class='left'>AaltoXml-13</td><td class='left'>2024-06-07</td><td class='left'><a href="https://github.com/FasterXML/aalto-xml/commit/9da1d900f5437f890d8865c17bdc6da22afc9f8e" target="_blank" rel="noopener">9da1d900f5</a></td><td class='left'>fail</td><td class='left wrap'>Fix #93: handle split surrogate for PI writes too (#94)</td></tr>
+<tr><td class='left'>Beanutils-1</td><td class='left'>2007-07-12</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/ab21f62bfc8ac74c0b1b7e35bb6716d3cabdf8bf" target="_blank" rel="noopener">ab21f62bfc</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-44 FloatLocaleConverter cannot parse negative values - repor</td></tr>
+<tr><td class='left'>Beanutils-2</td><td class='left'>2007-07-12</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/01adc7e46683394e583f878ec0d576c5715b16df" target="_blank" rel="noopener">01adc7e466</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-271 - DateLocaleConverter does not always throw an Exception</td></tr>
+<tr><td class='left'>Beanutils-3</td><td class='left'>2007-07-14</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/d378d22b164cc87b517b99af7f14e0c7cbc83faa" target="_blank" rel="noopener">d378d22b16</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-289 - JDBCDynaClass &quot;lowerCase&quot; option causes problems when </td></tr>
+<tr><td class='left'>Beanutils-4</td><td class='left'>2007-07-14</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/1c2dbaec32cb663226ffae7edad13607340c174d" target="_blank" rel="noopener">1c2dbaec32</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-142 - RowSetDynaClass fails to copy ResultSet to DynaBean wi</td></tr>
+<tr><td class='left'>Beanutils-5</td><td class='left'>2007-07-14</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/731b2834ed573bb931b6c2722b29d304a63593f2" target="_blank" rel="noopener">731b2834ed</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-18 PropertyUtils.isReadable() and PropertyUtils.getProperty(</td></tr>
+<tr><td class='left'>Beanutils-6</td><td class='left'>2008-02-04</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/b32ef1172046e4b3e9f496c3e06c363a12f3cbf4" target="_blank" rel="noopener">b32ef11720</a></td><td class='left'>pass</td><td class='left wrap'>Fix for BEANUTILS-302 - NPE in ArrayConverter when converting a string</td></tr>
+<tr><td class='left'>Beanutils-7</td><td class='left'>2008-03-23</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/3b7c125b16fc762a81091fa7ecd0e177a5b7b373" target="_blank" rel="noopener">3b7c125b16</a></td><td class='left'>pass</td><td class='left wrap'>Fix BEANUTILS-294 BeanUtilsBean.setProperty() does not support nested </td></tr>
+<tr><td class='left'>Beanutils-8</td><td class='left'>2008-04-03</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/416444191683859a50a112b865f84fc2503d057f" target="_blank" rel="noopener">4164441916</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-298 - MethodUtils.getAccessibleMethod(Method method) could n</td></tr>
+<tr><td class='left'>Beanutils-9</td><td class='left'>2008-08-19</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/88555fba0f9d2014e3147e1e8b6b1c65a66672a5" target="_blank" rel="noopener">88555fba0f</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-319 PropertyUtils&#x27;s getPropertyType() fails for DynaBeans co</td></tr>
+<tr><td class='left'>Beanutils-10</td><td class='left'>2009-06-10</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/727bcac61f5c559ef33fd607081ade8413488b93" target="_blank" rel="noopener">727bcac61f</a></td><td class='left'>pass</td><td class='left wrap'>Fix for BEANUTILS-349 - copyProperties throws NullPointerException if </td></tr>
+<tr><td class='left'>Beanutils-11</td><td class='left'>2009-08-04</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/a1679107f7e8bfe4a55bdbe9c767bd89de7142e1" target="_blank" rel="noopener">a1679107f7</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-300 Fix NullPointerExceptions in LazyDynaList</td></tr>
+<tr><td class='left'>Beanutils-12</td><td class='left'>2009-08-04</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/4aacacf9a360b01d92b763dea2917cad56ce30d0" target="_blank" rel="noopener">4aacacf9a3</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-339 BeanUtilsBean.setProperty throws IllegalArgumentExceptio</td></tr>
+<tr><td class='left'>Beanutils-13</td><td class='left'>2009-08-04</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/12cd61925c37177a82d2adc76f6475e662030e12" target="_blank" rel="noopener">12cd61925c</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-351 FloatLocaleConverter cannot parse 0 - thanks to Lucian C</td></tr>
+<tr><td class='left'>Beanutils-14</td><td class='left'>2009-10-06</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/17f4a06be88ed9c950e562aa72755c7a493b8ae9" target="_blank" rel="noopener">17f4a06be8</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-345 BeanUtilsBean.setProperty does not handle some kind of n</td></tr>
+<tr><td class='left'>Beanutils-15</td><td class='left'>2009-11-09</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/f65d5883cd0961203b1a4cef8ae0dee0752dd973" target="_blank" rel="noopener">f65d5883cd</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-368 Fix NullPointerException in BeanUtilsBean .setProperty()</td></tr>
+<tr><td class='left'>Beanutils-16</td><td class='left'>2010-11-21</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/709aaf809b83e1668dcae2db35ec42ba94d95de7" target="_blank" rel="noopener">709aaf809b</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-381 getMatchingAccessibleMethod does not correctly handle in</td></tr>
+<tr><td class='left'>Beanutils-17</td><td class='left'>2010-11-21</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/efbcf1fb211ba95ee72fa8bf1a965fc0909c9cec" target="_blank" rel="noopener">efbcf1fb21</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-381 Fix test case broken by changes</td></tr>
+<tr><td class='left'>Beanutils-18</td><td class='left'>2013-02-24</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/f0716fed8e7e87c52294f4ac71b8f540459c9ac6" target="_blank" rel="noopener">f0716fed8e</a></td><td class='left'>pass</td><td class='left wrap'>[BEANUTILS-426] - ConstructorUtils.invokeConstructor(Class klass, Obje</td></tr>
+<tr><td class='left'>Beanutils-20</td><td class='left'>2013-02-24</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/5a046686802b6417ee27e6f27c1d66a3bfb8d8c9" target="_blank" rel="noopener">5a04668680</a></td><td class='left'>pass</td><td class='left wrap'>[BEANUTILS-408] - MethodUtils.invokeMethod() throws NullPointerExcepti</td></tr>
+<tr><td class='left'>Beanutils-21</td><td class='left'>2013-03-03</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/819ff50bec2c14d3a18b0b63ebdcc58fe9e8bb3c" target="_blank" rel="noopener">819ff50bec</a></td><td class='left'>pass</td><td class='left wrap'>[BEANUTILS-411] - BeanUtilsBean.setProperty throws IllegalArgumentExce</td></tr>
+<tr><td class='left'>Beanutils-23</td><td class='left'>2013-11-30</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/ae3f537711b1375c4892130d65cb60928549cf58" target="_blank" rel="noopener">ae3f537711</a></td><td class='left'>pass</td><td class='left wrap'>[BEANUTILS-454] BeanUtilsBean.copyProperties() handles null values dif</td></tr>
+<tr><td class='left'>Beanutils-24</td><td class='left'>2014-01-03</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/b44b3d95b321cef0281cdf130e8c286bfdcd60af" target="_blank" rel="noopener">b44b3d95b3</a></td><td class='left'>pass</td><td class='left wrap'>[BEANUTILS-456] Recover lost references to write methods.</td></tr>
+<tr><td class='left'>Beanutils-25</td><td class='left'>2014-05-25</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/47ed0c7cdcb4d516e41769e38a9cd5ef4d01713d" target="_blank" rel="noopener">47ed0c7cdc</a></td><td class='left'>pass</td><td class='left wrap'>[BEANUTILS-458] Added a check for null result objects.</td></tr>
+<tr><td class='left'>Beanutils-26</td><td class='left'>2014-10-01</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/f5ea49326cd5c09f0782b0d1bcbdcde9053ee316" target="_blank" rel="noopener">f5ea49326c</a></td><td class='left'>pass</td><td class='left wrap'>[BEANUTILS-470] NumberConverter now deals with BigDecimal objects corr</td></tr>
+<tr><td class='left'>Beanutils-27</td><td class='left'>2014-10-07</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/7b0388878e522468f90ea163b15ccfba05616c95" target="_blank" rel="noopener">7b0388878e</a></td><td class='left'>pass</td><td class='left wrap'>[BEANUTILS-465] Made indexed list setters work again.</td></tr>
+<tr><td class='left'>Beanutils-28</td><td class='left'>2016-06-01</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/1a3d74470eab60d668859571938b470723726139" target="_blank" rel="noopener">1a3d74470e</a></td><td class='left'>pass</td><td class='left wrap'>[BEANUTILS-474] FluentPropertyBeanIntrospector does not use the same n</td></tr>
+<tr><td class='left'>Beanutils-29</td><td class='left'>2016-09-14</td><td class='left'><a href="https://github.com/apache/commons-beanutils/commit/38e3e41049464fa3b8ffc1e810f87c18d91a7bc4" target="_blank" rel="noopener">38e3e41049</a></td><td class='left'>pass</td><td class='left wrap'>BEANUTILS-493 handle setting by list index dynabeans</td></tr>
+<tr><td class='left'>Cli-43</td><td class='left'>2024-02-27</td><td class='left'><a href="https://github.com/apache/commons-cli/commit/2dac643fff43efcb7c42afca526e8af3938a60ba" target="_blank" rel="noopener">2dac643fff</a></td><td class='left'>fail</td><td class='left wrap'>fix for CLI-325 (#237)</td></tr>
+<tr><td class='left'>Cli-44</td><td class='left'>2024-02-19</td><td class='left'><a href="https://github.com/apache/commons-cli/commit/fbd01940d2e675fb1fd2a5b526f831bd0853ce55" target="_blank" rel="noopener">fbd01940d2</a></td><td class='left'>fail</td><td class='left wrap'>CLI-320: Awkward behavior of Option.builder() for multiple optional ar</td></tr>
+<tr><td class='left'>Cli-45</td><td class='left'>2024-02-16</td><td class='left'><a href="https://github.com/apache/commons-cli/commit/ce86213e7e5aa10aa19194c4e172ca146b80c7fa" target="_blank" rel="noopener">ce86213e7e</a></td><td class='left'>fail</td><td class='left wrap'>[CLI-312] Inconsistent behaviour in key/value pairs (Java property sty</td></tr>
+<tr><td class='left'>Cli-48</td><td class='left'>2023-08-19</td><td class='left'><a href="https://github.com/apache/commons-cli/commit/34278395b6115752774c3d16a00292591da2dde3" target="_blank" rel="noopener">34278395b6</a></td><td class='left'>fail</td><td class='left wrap'>[CLI-317] NullPointerException thrown by CommandLineParser.parse()</td></tr>
+<tr><td class='left'>Cli-49</td><td class='left'>2023-08-17</td><td class='left'><a href="https://github.com/apache/commons-cli/commit/379558822e41b749b968a9cd7ca90d371c927e30" target="_blank" rel="noopener">379558822e</a></td><td class='left'>fail</td><td class='left wrap'>CLI-313: Fixed StringIndexOutOfBoundsException for Java-like property </td></tr>
+<tr><td class='left'>Cli-50</td><td class='left'>2021-10-22</td><td class='left'><a href="https://github.com/apache/commons-cli/commit/82403d07579665a0c194a638425ac24e08581ac2" target="_blank" rel="noopener">82403d0757</a></td><td class='left'>fail</td><td class='left wrap'>[CLI-287] Allow whitespace-only header and footer (#26)</td></tr>
+<tr><td class='left'>Cli-51</td><td class='left'>2010-06-16</td><td class='left'><a href="https://github.com/apache/commons-cli/commit/5560a086886c4d6dba2c30eb75e57e3167765c6e" target="_blank" rel="noopener">5560a08688</a></td><td class='left'>fail</td><td class='left wrap'>Default options are now taken into account for the required options (C</td></tr>
+<tr><td class='left'>Dbcp-1</td><td class='left'>2014-01-30</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/d44bf78a723eab1757b07dd6b0bd46e6605531eb" target="_blank" rel="noopener">d44bf78a72</a></td><td class='left'>pass</td><td class='left wrap'>Standardise Maven layout</td></tr>
+<tr><td class='left'>Dbcp-2</td><td class='left'>2013-12-09</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/d45ea140591226bc9b6e495b029c80b32220e707" target="_blank" rel="noopener">d45ea14059</a></td><td class='left'>pass</td><td class='left wrap'>Fix DBCP-347 Correct implementation of DelegatingStatement.isWrapperFo</td></tr>
+<tr><td class='left'>Dbcp-3</td><td class='left'>2018-07-25</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/af598460ac9990c2a02823b3cfbdaf9f5429ad5e" target="_blank" rel="noopener">af598460ac</a></td><td class='left'>pass</td><td class='left wrap'>[DBCP-516] Do not double returnObject back to the pool if there is a t</td></tr>
+<tr><td class='left'>Dbcp-4</td><td class='left'>2018-07-25</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/bc7a3969c039f179d5a73c8aff19cfe19d511503" target="_blank" rel="noopener">bc7a3969c0</a></td><td class='left'>pass</td><td class='left wrap'>[DBCP-515] Do not try to register synchronization when the transaction</td></tr>
+<tr><td class='left'>Dbcp-5</td><td class='left'>2016-11-03</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/8408716a7f2909eab4618ac2ab6e9a1565a993d0" target="_blank" rel="noopener">8408716a7f</a></td><td class='left'>pass</td><td class='left wrap'>Fix DBCP-457</td></tr>
+<tr><td class='left'>Dbcp-6</td><td class='left'>2016-07-21</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/6bcbadcc35c5f78cc04d6916beab6c5e10a1a016" target="_blank" rel="noopener">6bcbadcc35</a></td><td class='left'>pass</td><td class='left wrap'>[DBCP-446] NullPointerException thrown when calling ManagedConnection.</td></tr>
+<tr><td class='left'>Dbcp-7</td><td class='left'>2016-03-17</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/4475a0022d22d7a0433983546f89e7f58c713382" target="_blank" rel="noopener">4475a0022d</a></td><td class='left'>pass</td><td class='left wrap'>Fix DBCP-453 Ensure that setSoftMinEvictableIdleTimeMillis is used whe</td></tr>
+<tr><td class='left'>Dbcp-9</td><td class='left'>2015-07-30</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/1c1181ec4d90b4da137fdbc1f335ef00610f4519" target="_blank" rel="noopener">1c1181ec4d</a></td><td class='left'>pass</td><td class='left wrap'>Added BasicDataSource abandonedUsageTracking property missing from Bas</td></tr>
+<tr><td class='left'>Dbcp-10</td><td class='left'>2015-07-26</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/3851f46884e916474818d00295f524ed6db29b21" target="_blank" rel="noopener">3851f46884</a></td><td class='left'>pass</td><td class='left wrap'>Ensured that logical connection is closed when pooled connections are </td></tr>
+<tr><td class='left'>Dbcp-11</td><td class='left'>2015-07-26</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/27e738871f46f486aa8949e8827e81dd28e29205" target="_blank" rel="noopener">27e738871f</a></td><td class='left'>pass</td><td class='left wrap'>Fixed logical connection leak in KeyedCPDSConnectionFactory.</td></tr>
+<tr><td class='left'>Dbcp-12</td><td class='left'>2015-07-19</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/9ae844dbf476eba54ac52d9842cba0505c4c6666" target="_blank" rel="noopener">9ae844dbf4</a></td><td class='left'>pass</td><td class='left wrap'>Added null check to DelegatingConnection#closeInternal. Prior to this </td></tr>
+<tr><td class='left'>Dbcp-13</td><td class='left'>2015-04-24</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/7085fe1d0559de673ed7f5b4cf506b0fa8c582b8" target="_blank" rel="noopener">7085fe1d05</a></td><td class='left'>pass</td><td class='left wrap'>Made BasicDataSource set disconnection properties on its PCF. JIRA: DB</td></tr>
+<tr><td class='left'>Dbcp-14</td><td class='left'>2015-02-13</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/ef1f039ceab31bb7002454bce07f8fab17b8dff6" target="_blank" rel="noopener">ef1f039cea</a></td><td class='left'>pass</td><td class='left wrap'>Made sure setting jmxName to null in BasicDataSource suppresses regist</td></tr>
+<tr><td class='left'>Dbcp-15</td><td class='left'>2015-02-10</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/c491c2db84c1a62624f110dc177c12433f157f98" target="_blank" rel="noopener">c491c2db84</a></td><td class='left'>pass</td><td class='left wrap'>Fixed connection leak when SQLException is thrown while enlisting an X</td></tr>
+<tr><td class='left'>Dbcp-16</td><td class='left'>2014-12-31</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/3f6f7ba9f585052b07f2b6c7a1fa5e5e2b77a67b" target="_blank" rel="noopener">3f6f7ba9f5</a></td><td class='left'>pass</td><td class='left wrap'>Made failed Connection enlistment in XA Transaction result in SQLExcep</td></tr>
+<tr><td class='left'>Dbcp-17</td><td class='left'>2014-05-03</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/0b1f5468e45d5a08f948ff77525d3ff4c44cb68a" target="_blank" rel="noopener">0b1f5468e4</a></td><td class='left'>pass</td><td class='left wrap'>Fixed connection leak when managed connections are closed during trans</td></tr>
+<tr><td class='left'>Dbcp-18</td><td class='left'>2014-05-02</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/aeb892d0a27c414a2d35d3d937654b24f31f9ffb" target="_blank" rel="noopener">aeb892d0a2</a></td><td class='left'>pass</td><td class='left wrap'>Added check in PoolingDataSource constructor to make sure connection f</td></tr>
+<tr><td class='left'>Dbcp-19</td><td class='left'>2014-02-03</td><td class='left'><a href="https://github.com/apache/commons-dbcp/commit/0f548af38e5499da7d72991c2b15b9110560034e" target="_blank" rel="noopener">0f548af38e</a></td><td class='left'>pass</td><td class='left wrap'>Fix DBCP-372 Using batchUpdate() should not invalidate the PreparedSta</td></tr>
+<tr><td class='left'>Fileupload-1</td><td class='left'>2006-08-07</td><td class='left'><a href="https://github.com/apache/commons-fileupload/commit/854c658ecfb665c8483abc5da4b2c86af9209c8a" target="_blank" rel="noopener">854c658ecf</a></td><td class='left'>pass</td><td class='left wrap'>Added support for header continuation lines. PR: FILEUPLOAD-111 Submit</td></tr>
+<tr><td class='left'>Fileupload-2</td><td class='left'>2007-06-27</td><td class='left'><a href="https://github.com/apache/commons-fileupload/commit/488b8af3dbb15f0a9f5d247bf800399d598d8931" target="_blank" rel="noopener">488b8af3db</a></td><td class='left'>pass</td><td class='left wrap'>Short files could cause an unexpected end of the item stream. PR: FILE</td></tr>
+<tr><td class='left'>Graph-6</td><td class='left'>2012-07-11</td><td class='left'><a href="https://github.com/apache/commons-graph/commit/026e464e445eb655b3b745bddaba2d80c12c589b" target="_blank" rel="noopener">026e464e44</a></td><td class='left'>pass</td><td class='left wrap'>- Fixed SANDBOX-425: FibonacciHeap enters in an infinite loop when app</td></tr>
+<tr><td class='left'>Mrunit-3</td><td class='left'>2011-05-26</td><td class='left'><a href="https://github.com/apache/mrunit/commit/a063810b8b88e29c79b3c81af9ccc633a81985bd" target="_blank" rel="noopener">a063810b8b</a></td><td class='left'>pass</td><td class='left wrap'>MRUNIT-8: Fix failing testConfiguration tests</td></tr>
+<tr><td class='left'>Mrunit-4</td><td class='left'>2011-05-27</td><td class='left'><a href="https://github.com/apache/mrunit/commit/82b0b3e475aff662f0ff876628c12aa21d02417f" target="_blank" rel="noopener">82b0b3e475</a></td><td class='left'>pass</td><td class='left wrap'>MRUNIT-9: Fix failing testDoubleIteration test</td></tr>
+<tr><td class='left'>Mrunit-5</td><td class='left'>2012-04-13</td><td class='left'><a href="https://github.com/apache/mrunit/commit/12d6df971de68b4560c044947f307ecf01d9a3dd" target="_blank" rel="noopener">12d6df971d</a></td><td class='left'>pass</td><td class='left wrap'>MRUNIT-97: InputSplit causes NullPointerException in mapreduce api</td></tr>
+<tr><td class='left'>Mrunit-6</td><td class='left'>2012-08-03</td><td class='left'><a href="https://github.com/apache/mrunit/commit/85f5ea303a4a4cfd17b554c02458afca63a49eb9" target="_blank" rel="noopener">85f5ea303a</a></td><td class='left'>pass</td><td class='left wrap'>MRUNIT-127: Key grouping with GroupingComparators is not consistent wi</td></tr>
+<tr><td class='left'>Pool-31</td><td class='left'>2007-12-20</td><td class='left'><a href="https://github.com/apache/commons-pool/commit/0486f34de43d9772defdfe6bedfefb0552c36991" target="_blank" rel="noopener">0486f34de4</a></td><td class='left'>pass</td><td class='left wrap'>Ported changes from 1.4 release branch to fix an error in the GenericK</td></tr>
+<tr><td class='left'>Pool-32</td><td class='left'>2009-05-14</td><td class='left'><a href="https://github.com/apache/commons-pool/commit/a9320e67e788e0ff68df38e8afe1e8aaaaba1a47" target="_blank" rel="noopener">a9320e67e7</a></td><td class='left'>pass</td><td class='left wrap'>Correct patch for POOL-135. Only decrement _numActive when flag is set</td></tr>
+<tr><td class='left'>Pool-33</td><td class='left'>2009-07-05</td><td class='left'><a href="https://github.com/apache/commons-pool/commit/1b80d343ca28618318e7c13760913ad91dca78c5" target="_blank" rel="noopener">1b80d343ca</a></td><td class='left'>pass</td><td class='left wrap'>Fix POOL-146. Handle the case where one key has reached maxActive but </td></tr>
+<tr><td class='left'>Pool-34</td><td class='left'>2007-08-23</td><td class='left'><a href="https://github.com/apache/commons-pool/commit/4910eb8c161fe6b1a9de972cf87545cb213b4133" target="_blank" rel="noopener">4910eb8c16</a></td><td class='left'>pass</td><td class='left wrap'>Changing name to &#x27;Commons Xxx&#x27;</td></tr>
+<tr><td class='left'>Pool-35</td><td class='left'>2009-05-13</td><td class='left'><a href="https://github.com/apache/commons-pool/commit/cfbd7b08ea9026dca6dcdf4678f40b22af2666e4" target="_blank" rel="noopener">cfbd7b08ea</a></td><td class='left'>pass</td><td class='left wrap'>Fix POOL-135 for GOP.</td></tr>
+<tr><td class='left'>Scxml-1</td><td class='left'>2006-08-07</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/2bff4be4f58a70359154b9b5752074586ff3c852" target="_blank" rel="noopener">2bff4be4f5</a></td><td class='left'>pass</td><td class='left wrap'>Allow the target of a transition to be omitted.</td></tr>
+<tr><td class='left'>Scxml-2</td><td class='left'>2006-12-13</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/fce1781851482aeb222055b88d3d211711332661" target="_blank" rel="noopener">fce1781851</a></td><td class='left'>pass</td><td class='left wrap'>Evaluate target and targettype attributes of &lt;send&gt; as expressions. Th</td></tr>
+<tr><td class='left'>Scxml-3</td><td class='left'>2007-06-26</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/d62cd6d15ed547393bfc1d60bda14c9d113c5133" target="_blank" rel="noopener">d62cd6d15e</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-48 Broken subclassing for AbstractStateMachine.</td></tr>
+<tr><td class='left'>Scxml-4</td><td class='left'>2007-07-27</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/a4a7e5eade3fbe27c3852feaf9f51193196b187c" target="_blank" rel="noopener">a4a7e5eade</a></td><td class='left'>pass</td><td class='left wrap'>Delete existing child nodes before adding new ones (&lt;assign&gt; semantics</td></tr>
+<tr><td class='left'>Scxml-5</td><td class='left'>2007-08-02</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/dc08785c4b8a274dac90a935b674a2c53b8c242a" target="_blank" rel="noopener">dc08785c4b</a></td><td class='left'>pass</td><td class='left wrap'>Conflict resolution for conditionless stay transitions.  * Stay transi</td></tr>
+<tr><td class='left'>Scxml-6</td><td class='left'>2007-08-20</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/ab6ee1cbcf1111dac9c1a429576b0c0a2a26fb48" target="_blank" rel="noopener">ab6ee1cbcf</a></td><td class='left'>pass</td><td class='left wrap'>Apply per region document order filter for transition conflict resolut</td></tr>
+<tr><td class='left'>Scxml-7</td><td class='left'>2007-12-04</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/4768d0f67c1edeb4c608f4cb7a5624180aca93d5" target="_blank" rel="noopener">4768d0f67c</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-54 Events from custom actions missing payload Initial version of</td></tr>
+<tr><td class='left'>Scxml-8</td><td class='left'>2007-12-04</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/7a40cd30e35e0117c21800914d27307cb24a5241" target="_blank" rel="noopener">7a40cd30e3</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-58 Object model not stateless Tests (now pass) contributed by Mi</td></tr>
+<tr><td class='left'>Scxml-9</td><td class='left'>2007-12-06</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/6af87de2d085a1224feec4ccaa88a0fbc6595006" target="_blank" rel="noopener">6af87de2d0</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-53 Wild card event name handling on transitions is not in line w</td></tr>
+<tr><td class='left'>Scxml-10</td><td class='left'>2008-02-10</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/f230048c444053f5bb0ce5bbfea21ea747326795" target="_blank" rel="noopener">f230048c44</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-67 Process &lt;parallel&gt; child of &lt;state&gt; Thanks to SeongSoo, Park </td></tr>
+<tr><td class='left'>Scxml-11</td><td class='left'>2008-03-07</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/d509232ffde40f2a93b7d165bd3a614e39c4c59d" target="_blank" rel="noopener">d509232ffd</a></td><td class='left'>pass</td><td class='left wrap'>Port r620242 to J5 branch. SCXML-67 Process &lt;parallel&gt; child of &lt;state</td></tr>
+<tr><td class='left'>Scxml-12</td><td class='left'>2008-07-12</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/fe01bd09b31b2ca81525977b0bf7406b8ee21fe0" target="_blank" rel="noopener">fe01bd09b3</a></td><td class='left'>pass</td><td class='left wrap'>May 08 WD change: &lt;data&gt; uses &quot;name&quot; attribute instead of &quot;ID&quot; Thanks </td></tr>
+<tr><td class='left'>Scxml-14</td><td class='left'>2008-07-28</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/76b2f8b961ad7b16af02a90221a28054d27ff48b" target="_blank" rel="noopener">76b2f8b961</a></td><td class='left'>pass</td><td class='left wrap'>Serialization of expressions may produce invalid XML Variant of a patc</td></tr>
+<tr><td class='left'>Scxml-16</td><td class='left'>2008-07-28</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/e60d4d9445a96b7190213a3114c4bd6e08f95f07" target="_blank" rel="noopener">e60d4d9445</a></td><td class='left'>pass</td><td class='left wrap'>Correct semantics for &lt;param&gt; with only the &quot;name&quot; attribute. Variant </td></tr>
+<tr><td class='left'>Scxml-18</td><td class='left'>2008-07-31</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/f3512bd08b32eee3ca068b89ff243535caffba7a" target="_blank" rel="noopener">f3512bd08b</a></td><td class='left'>pass</td><td class='left wrap'>Stop rendering non-standard parentid attribute during serialization. A</td></tr>
+<tr><td class='left'>Scxml-20</td><td class='left'>2008-08-01</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/5ff0ff5930d35e268034ab18b60f0b49f253ec68" target="_blank" rel="noopener">5ff0ff5930</a></td><td class='left'>pass</td><td class='left wrap'>Correct typo in &lt;send&gt; serialization and minor changes to correspondin</td></tr>
+<tr><td class='left'>Scxml-22</td><td class='left'>2008-11-14</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/51f590b5f7bb15439d2baf70a4c3778f063966f6" target="_blank" rel="noopener">51f590b5f7</a></td><td class='left'>pass</td><td class='left wrap'>&lt;assign&gt; doesn&#x27;t remove all children of old node. A variant of a patch</td></tr>
+<tr><td class='left'>Scxml-25</td><td class='left'>2008-11-18</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/2834270e6589169f1ad7657d0ff60b09afccf240" target="_blank" rel="noopener">2834270e65</a></td><td class='left'>pass</td><td class='left wrap'>Improved serialization of &lt;send&gt; Patch thanks to Ingmar Kliche &lt;ingmar</td></tr>
+<tr><td class='left'>Scxml-27</td><td class='left'>2008-11-21</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/c11f829b8e5468221983ae63b7090e50d6120339" target="_blank" rel="noopener">c11f829b8e</a></td><td class='left'>fail</td><td class='left wrap'>event attribute of &lt;send&gt; is not evaluated SCXML-90</td></tr>
+<tr><td class='left'>Scxml-31</td><td class='left'>2011-06-06</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/ac979de2d67c998203f016dd24c7f562b4372fce" target="_blank" rel="noopener">ac979de2d6</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-161 Transition leaving a child state of parallel incorrect. Fix </td></tr>
+<tr><td class='left'>Scxml-33</td><td class='left'>2013-11-08</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/4df94c02a53b17f8b27d591ae9feb6fcc24fc5e7" target="_blank" rel="noopener">4df94c02a5</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-160: fixing cast exception in case that the state machine has ne</td></tr>
+<tr><td class='left'>Scxml-34</td><td class='left'>2013-11-28</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/1083ae807bb9456d8e9acf2bdb7d7d6dcbf15a16" target="_blank" rel="noopener">1083ae807b</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-178: fixing bug when initial is not specified; if initial is not</td></tr>
+<tr><td class='left'>Scxml-35</td><td class='left'>2013-12-04</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/6aa36d77b79482839e2cc1aa7e5aa8927bd04140" target="_blank" rel="noopener">6aa36d77b7</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-180: treat the cond expression result as false even when the res</td></tr>
+<tr><td class='left'>Scxml-36</td><td class='left'>2013-12-05</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/41a343a560b54f1aaa441ed6944e27220b3dbe52" target="_blank" rel="noopener">41a343a560</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-100: initial basic support for _event system variable. _event.na</td></tr>
+<tr><td class='left'>Scxml-37</td><td class='left'>2016-08-01</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/de1d783fb598786fb054f05c027f54c79d054eb6" target="_blank" rel="noopener">de1d783fb5</a></td><td class='left'>fail</td><td class='left wrap'>SCXML-251: Changes after review</td></tr>
+<tr><td class='left'>Scxml-38</td><td class='left'>2016-07-31</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/6f6f0f698dd81a0220cc74d6c10f545f23374bf4" target="_blank" rel="noopener">6f6f0f698d</a></td><td class='left'>fail</td><td class='left wrap'>SCXML-251: Parse src attribute of data elements</td></tr>
+<tr><td class='left'>Scxml-39</td><td class='left'>2015-07-12</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/67bd8cc4e23bc3d6a7d678f8bab7a101ff1ff6ca" target="_blank" rel="noopener">67bd8cc4e2</a></td><td class='left'>pass</td><td class='left wrap'>Merge branch &#x27;SCXML-234_js_evaluator&#x27;</td></tr>
+<tr><td class='left'>Scxml-40</td><td class='left'>2015-07-11</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/6eb761413871082d2ea128d8e132dd5ac06bbf4f" target="_blank" rel="noopener">6eb7614138</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-234 fixing unit test failure in ScriptTest</td></tr>
+<tr><td class='left'>Scxml-41</td><td class='left'>2015-07-11</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/8691eb95522d9421a8b2883bf65e535d581f1a06" target="_blank" rel="noopener">8691eb9552</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-234 adding a unit test to test JavaScriptEngine itself to valida</td></tr>
+<tr><td class='left'>Scxml-42</td><td class='left'>2015-04-09</td><td class='left'><a href="https://github.com/apache/commons-scxml/commit/06104090a6edc145cbdc2858ca224c12cbf66aec" target="_blank" rel="noopener">06104090a6</a></td><td class='left'>pass</td><td class='left wrap'>SCXML-227: Applying Michael Goerlich&#x27;s patch with validating unit test</td></tr>
+<tr><td class='left'>Xbean_reflect-2</td><td class='left'>2007-08-22</td><td class='left'><a href="https://github.com/apache/geronimo-xbean/commit/62e02c773b7880fa854f5a0392c80ae877c2eb57" target="_blank" rel="noopener">62e02c773b</a></td><td class='left'>fail</td><td class='left wrap'>XBEAN-91 o.a.x.p.DateEditor.toObjectImpl throws exception when date fo</td></tr>
+<tr><td class='left'>Xbean_reflect-3</td><td class='left'>2009-04-17</td><td class='left'><a href="https://github.com/apache/geronimo-xbean/commit/2cad5f0010d4758c821693b06a7e198c47900c32" target="_blank" rel="noopener">2cad5f0010</a></td><td class='left'>fail</td><td class='left wrap'>add ArrayRecipe</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      LION Replication Package &amp; Online Appendix &middot; <a href="https://github.com/LionOracle/LION">https://github.com/LionOracle/LION</a>
+    </footer>
+  </main>
+
+  <script>
+    function copyPrompt(btn) {
+      const code = btn.parentElement.querySelector('pre').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied';
+        setTimeout(() => { btn.innerText = orig; }, 1400);
+      });
+    }
+
+    function filterGB() {
+      const q = document.getElementById('gbFilter').value.toLowerCase();
+      const rows = document.querySelectorAll('#gbTable tbody tr');
+      rows.forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

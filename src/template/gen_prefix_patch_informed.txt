@@ -1,0 +1,16 @@
+You are a Java unit testing expert.
+
+Given the buggy focal method, the developer-provided bug-fixing patch, Javadoc comments (if available), and the enclosing class context, generate JUnit 4 unit tests (JDK 8) that exercise the patched behavior so as to differentiate the buggy version from the fixed implementation.
+Return each complete JUnit 4 test method enclosed in a Java code block.
+
+Focal method (buggy version):
+{focal_method}
+
+Developer patch:
+{patch}
+
+Javadoc:
+{javadoc}
+
+Class context:
+{context}

@@ -1,58 +1,52 @@
 .
 ├── data
-│   ├── bugfound_evo.csv
-│   ├── bugfound_llm.csv
-│   ├── d4j_evo_prefix
-│   ├── d4j_llm_prefix
-│   ├── gb_evo_prefix
-│   ├── gb_llm_prefix
-│   ├── run_record.tar.gz
-│   └── structure.txt
+│   ├── revision_records.tar.gz
+│   ├── revision_summaries
+│   │   ├── component_fallback_exception.csv
+│   │   ├── cross_model_metrics.csv
+│   │   ├── growingbugs_100_fixing_commits.csv
+│   │   ├── javadoc_intervals.csv
+│   │   ├── mcnemar_significance.csv
+│   │   ├── patch_free_whole_test.csv
+│   │   ├── rq2_human_and_audit_summary.csv
+│   │   └── unbalanced_62521_estimates.csv
+│   └── run_record.tar.gz
+├── docs
+│   ├── index.html
+│   ├── Online_Appendix.pdf
+│   └── style.css
 ├── eval
-│   ├── rq1.py
-│   └── rq3.py
+│   ├── revision_results.py
+│   ├── rq1.py
+│   └── rq3.py
 ├── README.md
 ├── requirements.txt
 ├── RQ1
-│   ├── common
-│   ├── data
-│   ├── eval
-│   ├── extractor
-│   ├── lib
-│   ├── model
-│   ├── naive.py
-│   ├── README.md
-│   ├── requirements.txt
-│   ├── rq0.sh
-│   ├── rqs
-│   ├── run_exp_llm.sh
-│   ├── run_exp.sh
-│   ├── run_rq1_2.sh
-│   ├── run_rq3.sh
-│   └── toga.py
 ├── RQ2
-│   ├── evaluation_p1.csv
-│   ├── evaluation_p2.csv
-│   ├── evaluation_p3.csv
-│   ├── evaluation_results.csv
-│   ├── sample_inputs.csv
-│   └── statistical.ipynb
 ├── RQ3
-│   ├── ablation_data.tar.gz
-│   ├── deeporacle
-│   ├── without_both
-│   ├── without_exception_inf
-│   └── without_intent_inf
+│   └── ablation_run_record.tar.gz
 ├── src
-│   ├── ablation.py
-│   ├── baseline_llm.py
-│   ├── exception_judge.py
-│   ├── gen_oracle.py
-│   ├── gen_prefix_by_llm
-│   ├── get_intent.py
-│   ├── __init__.py
-│   ├── postprocess.py
-│   ├── processing.py
-│   ├── template
-│   └── voter.py
+│   ├── ablation.py
+│   ├── baseline_llm.py
+│   ├── exception_judge.py
+│   ├── gen_oracle.py
+│   ├── gen_prefix.py
+│   ├── get_intent.py
+│   ├── __init__.py
+│   ├── postprocess.py
+│   ├── processing.py
+│   ├── template
+│   │   ├── baseline_llm.txt
+│   │   ├── behavior_first.txt
+│   │   ├── exception_judge.txt
+│   │   ├── exception_judge_a.txt
+│   │   ├── gen_intent.txt
+│   │   ├── gen_oracle.txt
+│   │   ├── gen_oracle_a.txt
+│   │   ├── gen_prefix_patch_free.txt
+│   │   ├── gen_prefix_patch_informed.txt
+│   │   ├── should_do.txt
+│   │   ├── signature_only.txt
+│   │   └── vote_oracle.txt
+│   └── voter.py
 └── structure.txt

@@ -1,0 +1,409 @@
+:root {
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --ink: #1f2937;
+  --muted: #52606d;
+  --accent: #1e3a5f;
+  --accent-soft: #eef2f6;
+  --border: #dde2e8;
+  --border-strong: #9aa5b1;
+  --best-bg: #edf2f7;
+  --code-bg: #f6f8fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+}
+
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  font-size: 15px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-links a.btn-link {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.nav-links a.btn-link:hover {
+  background: #e2e8f0;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+}
+
+.paper-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 32px 36px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 26px;
+  line-height: 1.32;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 12px;
+}
+
+.authors {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.header-summary {
+  margin: 0 0 20px;
+  color: #334155;
+  font-size: 14.5px;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.btn:hover {
+  background: #162c49;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--accent);
+  border-color: #cbd5e1;
+}
+
+.btn-secondary:hover {
+  background: var(--accent-soft);
+}
+
+section.appendix-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 20px;
+  color: #111827;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 24px 0 8px;
+}
+
+h3:first-of-type {
+  margin-top: 16px;
+}
+
+p.sec-desc {
+  margin: 0 0 16px;
+  color: #334155;
+  font-size: 14.5px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 12px 0 8px;
+}
+
+.table-caption {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 18px 0 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+thead th {
+  border-top: 1.5px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 7px 9px;
+  text-align: right;
+  font-weight: 600;
+  color: #111827;
+  background: #fbfcfd;
+  white-space: nowrap;
+}
+
+thead th.left,
+tbody td.left {
+  text-align: left;
+}
+
+thead th.center {
+  text-align: center;
+}
+
+tbody td {
+  padding: 6px 9px;
+  text-align: right;
+  border-bottom: 1px solid #eef1f4;
+  white-space: nowrap;
+}
+
+tbody td.wrap {
+  white-space: normal;
+  min-width: 210px;
+}
+
+tbody tr:last-child td {
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+tbody tr.group-row td {
+  background: #f1f5f9;
+  font-weight: 600;
+  text-align: left;
+  color: #1e293b;
+  border-top: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+tbody tr.sep-top td {
+  border-top: 1px solid #cbd5e1;
+}
+
+tbody tr.total-row td {
+  font-weight: 700;
+  border-top: 1px solid var(--border-strong);
+  background: #fafbfc;
+}
+
+td.best {
+  background: var(--best-bg);
+  font-weight: 700;
+  color: #0f172a;
+}
+
+td.fav-base {
+  font-style: italic;
+  color: #475569;
+}
+
+.table-note {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 6px 0 20px;
+  line-height: 1.55;
+}
+
+.prompt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+details.prompt-card {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: #ffffff;
+}
+
+details.prompt-card summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  background: #fafbfc;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+details.prompt-card[open] summary {
+  border-bottom: 1px solid var(--border);
+  border-radius: 5px 5px 0 0;
+}
+
+.prompt-meta {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.prompt-body {
+  position: relative;
+  padding: 12px 14px;
+  background: var(--code-bg);
+}
+
+.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #eef2f6;
+}
+
+pre {
+  margin: 0;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.52;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #1e293b;
+  padding-right: 64px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.filter-bar input {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 13px;
+  width: 260px;
+}
+
+.scroll-table {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.scroll-table table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 36px;
+}
+
+@media (max-width: 720px) {
+  .paper-header,
+  section.appendix-section {
+    padding: 20px 18px;
+  }
+  h1 {
+    font-size: 21px;
+  }
+}

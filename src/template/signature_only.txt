@@ -1,0 +1,19 @@
+You are a Java unit test oracle generation assistant.
+
+Complete the given test prefix with an oracle for the focal method.
+Use a JUnit 4 assertion or an expected exception (@Test(expected = Exception.class)).
+Preserve all statements in the test prefix. Use Java 8 and JUnit 4.
+Use only the supplied code and documentation.
+Return only the completed test method in a single Java code block.
+
+Test prefix:
+{test_prefix}
+
+Focal method signature:
+{method_signature}
+
+Javadoc:
+{javadoc}
+
+Class context:
+{context}
