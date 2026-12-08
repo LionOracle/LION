@@ -2,7 +2,7 @@
 
 Replication artifact and online appendix for **"LLM-Based Test Oracle Generation Augmented by Automated Test Intent Inference"**.
 
-- **Online Appendix Webpage (GitHub Pages / Static HTML):** [`docs/index.html`](docs/index.html) (`https://lionoracle.github.io/LION/`)
+- **Online Appendix Webpage (GitHub Pages / Static HTML):** [`docs/index.html`](docs/index.html) [Online Pages](https://lionoracle.github.io/LION/)
 - **Online Appendix PDF:** [`docs/Online_Appendix.pdf`](docs/Online_Appendix.pdf)
 
 ---
