@@ -126,6 +126,23 @@ def show_all_tables():
         right_align_from=1,
     )
 
+    pf_audit = load_csv("patch_free_338_behavior_audit.csv")
+    d4j_id = sum(1 for r in pf_audit if r["dataset"] == "Defects4J" and r["cross_version_behavior"] == "identical")
+    d4j_df = sum(1 for r in pf_audit if r["dataset"] == "Defects4J" and r["cross_version_behavior"] == "different")
+    gb_id = sum(1 for r in pf_audit if r["dataset"] == "GrowingBugs" and r["cross_version_behavior"] == "identical")
+    gb_df = sum(1 for r in pf_audit if r["dataset"] == "GrowingBugs" and r["cross_version_behavior"] == "different")
+    tot_id, tot_df, tot_n = d4j_id + gb_id, d4j_df + gb_df, len(pf_audit)
+    print_table(
+        "Online Appendix Table X: Dual-Version Behavioral Audit of 338 Sampled Patch-Free LLM Prefixes",
+        ["Cross-Version Behavior", "Defects4J", "GrowingBugs", "Total (Share)"],
+        [
+            ["Identical Behavior", d4j_id, gb_id, f"{tot_id} ({tot_id / tot_n * 100:.2f}%)"],
+            ["Behavioral Difference", d4j_df, gb_df, f"{tot_df} ({tot_df / tot_n * 100:.2f}%)"],
+            ["Sampled Prefixes", d4j_id + d4j_df, gb_id + gb_df, f"{tot_n} (100.0%)"],
+        ],
+        right_align_from=1,
+    )
+
     gb = load_csv("growingbugs_100_fixing_commits.csv")
     pre_cutoff = sum(1 for r in gb if r["committer_date_utc"] < "2023-10-01")
     post_2024 = sum(1 for r in gb if r["committer_date_utc"].startswith("2024"))

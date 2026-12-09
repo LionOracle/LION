@@ -31,7 +31,7 @@ python rq3.py
 
 | Paper / Online Appendix Section | Files in This Repository |
 | :--- | :--- |
-| **Online Appendix (Appendices A–D, Tables I–IX)** | [`docs/index.html`](docs/index.html), [`docs/Online_Appendix.pdf`](docs/Online_Appendix.pdf) |
+| **Online Appendix (Appendices A–D, Tables I–X)** | [`docs/index.html`](docs/index.html), [`docs/Online_Appendix.pdf`](docs/Online_Appendix.pdf) |
 | **Prompt Templates (LION, 4 Controlled Baselines, Prefix Gen)** | [`src/template/`](src/template/) (`gen_intent.txt`, `gen_oracle.txt`, `vote_oracle.txt`, `exception_judge.txt`, `signature_only.txt`, `baseline_llm.txt`, `behavior_first.txt`, `should_do.txt`, `gen_prefix_patch_free.txt`, `gen_prefix_patch_informed.txt`) |
 | **Tables I–III & VII (GPT-4o RQ1 & RQ3 Ablations)** | `data/run_record.tar.gz`, `RQ3/ablation_run_record.tar.gz`, `eval/rq1.py`, `eval/rq3.py` |
 | **Table IV (Cross-Model Evaluation: Qwen3.8-flash & DeepSeek-V4-flash)** | `data/revision_summaries/cross_model_metrics.csv`, `data/revision_records.tar.gz` (`cross_model/`), `eval/revision_results.py` |
@@ -40,6 +40,7 @@ python rq3.py
 | **Online Appendix Table I (Paired McNemar & Fisher Tests)** | `data/revision_summaries/mcnemar_significance.csv` |
 | **Online Appendix Table II (Unbalanced 62,521 EvoSuite Estimates)** | `data/revision_summaries/unbalanced_62521_estimates.csv` |
 | **Online Appendix Tables V–VII & IX (Stage 1 Body, Stage 3, Fallback, Fig. 6)** | `data/revision_summaries/component_fallback_exception.csv`, `data/revision_summaries/javadoc_intervals.csv`, `data/revision_records.tar.gz` (`stage1_ablation/`) |
+| **Online Appendix Table X (338-Prefix Patch-Free Behavioral Audit)** | `data/revision_summaries/patch_free_338_behavior_audit.csv` |
 | **GrowingBugs 100 Fixing-Commit Dates (UTC)** | `data/revision_summaries/growingbugs_100_fixing_commits.csv` |
 
 ---
@@ -61,7 +62,7 @@ pip install -r requirements.txt
 ├── data
 │   ├── run_record.tar.gz                # GPT-4o RQ1 per-case records (Tables I-III)
 │   ├── revision_records.tar.gz          # Cross-model, patch-free TOGA/TOGLL, and Stage 1 ablation records
-│   └── revision_summaries/              # Clean summary CSVs for Tables IV-VIII & Online Appendix Tables I-IX
+│   └── revision_summaries/              # Clean summary CSVs for Tables IV-VIII & Online Appendix Tables I-X
 ├── docs
 │   ├── index.html                       # Static Online Appendix webpage (ready for GitHub Pages)
 │   ├── style.css

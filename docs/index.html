@@ -27,7 +27,7 @@
       <h1>LLM-Based Test Oracle Generation Augmented by Automated Test Intent Inference</h1>
       <p class="authors">Zheng Ding, Yanjie Jiang, Yuxia Zhang, and Hui Liu</p>
       <p class="header-summary">
-        This page provides the online appendix accompanying our manuscript, including full paired statistical significance tests across 43,956 evaluation records (Appendix&nbsp;A), stratified full-population estimates across all 62,521 EvoSuite prefixes (Appendix&nbsp;B), RQ2 bug-copying, paired buggy-vs.-fixed intent, component ablation, fallback, exception-inference, prefix-validity, and Javadoc-interval breakdowns (Appendix&nbsp;C), all prompt templates (Appendix&nbsp;D), and the 100-bug GrowingBugs fixing-commit audit.
+        This page provides the online appendix accompanying our manuscript, including full paired statistical significance tests across 43,956 evaluation records (Appendix&nbsp;A), stratified full-population estimates across all 62,521 EvoSuite prefixes (Appendix&nbsp;B), RQ2 bug-copying, paired buggy-vs.-fixed intent, component ablation, fallback, exception-inference, prefix-validity, Javadoc-interval, and patch-free behavioral breakdowns (Appendix&nbsp;C), all prompt templates (Appendix&nbsp;D), and the 100-bug GrowingBugs fixing-commit audit.
       </p>
       <div class="action-row">
         <a class="btn" href="Online_Appendix.pdf" target="_blank" rel="noopener">Download Online_Appendix.pdf</a>
@@ -96,7 +96,7 @@
     <section id="appendix-b" class="appendix-section">
       <h2>Appendix B. Full-Population Unbalanced EvoSuite Estimates</h2>
       <p class="sec-desc">
-        Table&nbsp;II details the full-population estimates across all 62,521 EvoSuite prefixes (44,339 Defects4J + 18,182 GrowingBugs, comprising 429 triggering and 62,092 non-triggering prefixes), retaining all measured TPs and scaling measured non-triggering FP and TN rates per dataset onto the full non-triggering pool with 10,000 stratified bootstrap resamples.
+        Table&nbsp;II details the full-population estimates across all 62,521 EvoSuite prefixes (44,339 Defects4J + 18,182 GrowingBugs, comprising 429 triggering and 62,092 non-triggering prefixes). Because our balanced benchmark already covers all 429 fault-triggering prefixes and non-triggering prefixes exhibit identical cross-version execution states and cannot yield TPs, each method's full-pool TP count equals its measured TP count; we estimate full-pool FPs and TNs from each method's sampled non-triggering rates per dataset with 10,000 stratified bootstrap resamples.
       </p>
       <div class="table-caption">Table II. Estimated Unbalanced Performance Across All 62,521 EvoSuite Prefixes</div>
       <div class="table-wrap">
@@ -134,9 +134,9 @@
     </section>
 
     <section id="appendix-c" class="appendix-section">
-      <h2>Appendix C. RQ2 Audits, Component Ablations, Fallback, Exception, Validity, and Javadoc Intervals</h2>
+      <h2>Appendix C. RQ2 Audits, Component Ablations, Fallback, Exception, Validity, Javadoc Intervals, and Patch-Free Behavioral Audit</h2>
       <p class="sec-desc">
-        Tables&nbsp;III&ndash;IX report the detailed breakdowns referenced in Sections&nbsp;V-F, V-G, and V-H of the main paper.
+        Tables&nbsp;III&ndash;X report the detailed breakdowns referenced in Sections&nbsp;V-F, V-G, and V-H of the main paper.
       </p>
 
       <div class="table-caption">Table III. Audit of Stage 1 Bug-Copying Across the 350 Sampled RQ2 Cases</div>
@@ -332,6 +332,28 @@
             <tr><td class="left">&ge;801</td><td>419</td><td class="best">28</td><td>43 / 59</td><td class="best">42.16%</td><td>18</td><td>35 / 96</td><td>26.72%</td><td>14</td><td>25 / 91</td><td>21.55%</td><td>6</td><td>6 / 125</td><td>4.58%</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="table-caption">Table X. Dual-Version Behavioral Audit of 338 Randomly Sampled Patch-Free LLM Prefixes</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Cross-Version Behavior</th>
+              <th>Defects4J</th>
+              <th>GrowingBugs</th>
+              <th>Total (Share)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left">Identical Behavior</td><td>286</td><td>15</td><td>301 (89.05%)</td></tr>
+            <tr><td class="left">Behavioral Difference</td><td>30</td><td>7</td><td>37 (10.95%)</td></tr>
+            <tr class="total-row"><td class="left">Sampled Prefixes</td><td>316</td><td>22</td><td>338 (100.0%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">
+        <em>Notes:</em> Random sample of 338 prefixes drawn from the 2,805 patch-free LLM prefixes (95% confidence level, 5% margin of error; per-prefix records archived in <code>data/revision_summaries/patch_free_338_behavior_audit.csv</code>). <em>Identical Behavior</em> comprises 261 prefixes passing on both versions with identical observed states/outputs and 40 passing without invoking project methods. <em>Behavioral Difference</em> comprises 27 prefixes passing on both versions with differing observed states/outputs and 10 with cross-version pass/fail execution differences.
       </div>
     </section>
 

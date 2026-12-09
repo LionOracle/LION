@@ -7,6 +7,7 @@
 │   │   ├── growingbugs_100_fixing_commits.csv
 │   │   ├── javadoc_intervals.csv
 │   │   ├── mcnemar_significance.csv
+│   │   ├── patch_free_338_behavior_audit.csv
 │   │   ├── patch_free_whole_test.csv
 │   │   ├── rq2_human_and_audit_summary.csv
 │   │   └── unbalanced_62521_estimates.csv
