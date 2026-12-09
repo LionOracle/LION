@@ -3,9 +3,9 @@ stage1_focal_body_ablation,qwen3.8-flash,Full Body (LION),734,"78 TP, 79 FP, 402
 stage1_focal_body_ablation,qwen3.8-flash,Signature Only in Stage 1,734,"81 TP, 84 FP, 406 TN","49.09% Prec., 17.14% FPR",49 bugs,Defects4J EvoSuite
 stage1_focal_body_ablation,deepseek-v4-flash-0731,Full Body (LION),734,"66 TP, 81 FP, 405 TN","44.90% Prec., 16.67% FPR",46 bugs,Defects4J EvoSuite
 stage1_focal_body_ablation,deepseek-v4-flash-0731,Signature Only in Stage 1,734,"64 TP, 102 FP, 398 TN","38.55% Prec., 20.40% FPR",48 bugs,Defects4J EvoSuite
-stage3_standalone_eval,deepseek-v4-flash-0731,Defects4J + GrowingBugs,67,"2 TP, 18 FP, 43 TN, 4 FN",Acc: 67.16%,Ret.P: 91.49%,60 D4J + 7 GB verifiable
-stage3_standalone_eval,qwen3.8-flash,Defects4J + GrowingBugs,130,"6 TP, 21 FP, 96 TN, 7 FN",Acc: 78.46%,Ret.P: 93.20%,114 D4J + 16 GB verifiable
-stage3_standalone_eval,Combined,All Verifiable Stage 3 Runs,197,"8 TP, 39 FP, 139 TN, 11 FN","Acc: 74.62%, Ret.P: 92.67%","Rem.P: 17.02%, Rem.R: 42.11%, F1: 24.24%","215 triggered (2.9% of 7,326); 18 excluded (13 compile, 1 timeout, 4 unclear)"
+stage3_standalone_eval,deepseek-v4-flash-0731,Defects4J + GrowingBugs,67,"43 TP, 4 FP, 2 TN, 18 FN",Acc: 67.16%,"Prec: 91.49%, Rec: 70.49%, F1: 79.63%",60 D4J + 7 GB verifiable (positive = valid expected-exception oracle)
+stage3_standalone_eval,qwen3.8-flash,Defects4J + GrowingBugs,130,"96 TP, 7 FP, 6 TN, 21 FN",Acc: 78.46%,"Prec: 93.20%, Rec: 82.05%, F1: 87.27%",114 D4J + 16 GB verifiable (positive = valid expected-exception oracle)
+stage3_standalone_eval,Combined,All Verifiable Stage 3 Runs,197,"139 TP, 11 FP, 8 TN, 39 FN",Acc: 74.62%,"Prec: 92.67%, Rec: 78.09%, F1: 84.76%, Crash Filt: 42.11%","215 triggered (2.9% of 7,326); 18 excluded (13 compile, 1 timeout, 4 unclear)"
 algorithm1_fallback,deepseek-v4-flash-0731,EvoSuite (D4J 734 + GB 124),858,81 fallbacks (9.44%),"5 TP, 0 FP",3 fallback-only bugs,67 D4J (9.13%) + 14 GB (11.29%)
 algorithm1_fallback,deepseek-v4-flash-0731,LLM Patch-Free (D4J 2599 + GB 206),2805,163 fallbacks (5.81%),"2 TP, 0 FP",2 fallback-only bugs,144 D4J (5.54%) + 19 GB (9.22%)
 algorithm1_fallback,qwen3.8-flash,EvoSuite (D4J 734 + GB 124),858,89 fallbacks (10.37%),"2 TP, 0 FP",0 fallback-only bugs,73 D4J (9.95%) + 16 GB (12.90%)
