@@ -11,5 +11,5 @@ paired_buggy_vs_fixed,Qwen3.8-flash (Buggy Intent),350,"121 TP, 34 FP, 144 TN, 4
 paired_buggy_vs_fixed,Qwen3.8-flash (Fixed Intent),350,"154 TP, 25 FP, 141 TN, 17 FN","86.03% Prec., 15.06% FPR",95 bugs,75/95 (78.95%) shared fixed-intent bugs + 6 buggy-only bugs
 paired_buggy_vs_fixed,DeepSeek-V4-flash (Buggy Intent),350,"121 TP, 27 FP, 146 TN, 42 FN","81.76% Prec., 15.61% FPR",82 bugs,272/350 (77.71%) same core (272/311 = 87.46% explicit); 39 (11.14%) conflict
 paired_buggy_vs_fixed,DeepSeek-V4-flash (Fixed Intent),350,"151 TP, 32 FP, 131 TN, 24 FN","82.51% Prec., 19.63% FPR",100 bugs,76/100 (76.00%) shared fixed-intent bugs + 6 buggy-only bugs
-prefix_semantic_validity,Semantically Valid Prefixes,311,88.86% share,Score >=4: 280 (90.03%),"142 TP, 27 FP, 126 TN (17.65% FPR)",95 distinct bugs
-prefix_semantic_validity,Semantically Invalid Prefixes,39,11.14% share,Score >=4: 35 (89.74%),"9 TP, 4 FP, 12 TN (25.00% FPR)","8 bugs (1 shared: JacksonDatabind-15); 14 precondition, 10 omitted constraint, 10 faithful, 5 unexecuted"
+prefix_semantic_validity,Semantically Valid Prefixes,311,88.86%,70 EvoSuite / 241 LLM,"27 FP, 126 TN (17.65% FPR)",Retains 93.1% of detected bugs when invalid prefixes are excluded
+prefix_semantic_validity,Semantically Invalid Prefixes,39,11.14%,20 EvoSuite / 19 LLM,"4 FP, 12 TN (25.00% FPR)","14 precondition, 10 omitted constraint, 10 faithful, 5 unexecuted"

@@ -288,13 +288,13 @@
             <tr>
               <th class="left">Category</th>
               <th>Count</th>
-              <th>Share</th>
+              <th>Percentage</th>
               <th class="left">Observed Impact / Summary</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td class="left">Semantically Valid Prefixes</td><td>311</td><td>88.86%</td><td class="left wrap">Score &ge; 4: 280 (90.03%), 27 FP, 126 TN (17.65% FPR), 142 TP, 95 distinct bugs</td></tr>
-            <tr><td class="left">Semantically Invalid Prefixes</td><td>39</td><td>11.14%</td><td class="left wrap">Score &ge; 4: 35 (89.74%), 4 FP, 12 TN (25.00% FPR), 9 TP, 8 bugs (1 shared: JacksonDatabind-15)</td></tr>
+            <tr><td class="left">Semantically Valid Prefixes</td><td>311</td><td>88.86%</td><td class="left wrap">70 EvoSuite, 241 LLM; 27 FP, 126 TN (17.65% FPR); retains 93.1% of detected bugs</td></tr>
+            <tr><td class="left">Semantically Invalid Prefixes</td><td>39</td><td>11.14%</td><td class="left wrap">20 EvoSuite, 19 LLM; 4 FP, 12 TN (25.00% FPR)</td></tr>
             <tr class="group-row"><td colspan="4">Breakdown of the 39 Semantically Invalid Prefixes</td></tr>
             <tr><td class="left">&emsp;Erroneous precondition assumption</td><td>14</td><td>35.90%</td><td class="left wrap">Assumes a violated precondition holds</td></tr>
             <tr><td class="left">&emsp;Omitted key constraint</td><td>10</td><td>25.64%</td><td class="left wrap">Drops essential input or state constraints</td></tr>
