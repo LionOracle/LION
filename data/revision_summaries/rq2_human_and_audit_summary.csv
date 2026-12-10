@@ -7,9 +7,9 @@ human_likert_subgroups,Total (All 350),350,Score 5: 282 (80.6%),Score 4: 33 (9.4
 stage1_bug_copying,GPT-4o,350,15/350 (4.29%),15/281 (5.34%) on patched,12/15 (80.00%) propagated,"11 FN, 3 FP, 1 TP"
 stage1_bug_copying,Qwen3.8-flash,350,23/350 (6.57%),23/281 (8.19%) on patched,21/23 (91.30%) propagated,"20 FN, 2 FP, 1 TN"
 stage1_bug_copying,DeepSeek-V4-flash,350,38/350 (10.86%),32/281 (11.39%) on patched,32/38 (84.21%) propagated,"32 FN, 3 TP, 3 TN"
-paired_buggy_vs_fixed,Qwen3.8-flash (Buggy Intent),350,"121 TP, 34 FP, 144 TN, 42 FN","78.06% Prec., 19.10% FPR",81 bugs,248/350 (70.86%) same core (248/285 = 87.02% explicit); 37 (10.57%) conflict
-paired_buggy_vs_fixed,Qwen3.8-flash (Fixed Intent),350,"154 TP, 25 FP, 141 TN, 17 FN","86.03% Prec., 15.06% FPR",95 bugs,75/95 (78.95%) shared fixed-intent bugs + 6 buggy-only bugs
-paired_buggy_vs_fixed,DeepSeek-V4-flash (Buggy Intent),350,"121 TP, 27 FP, 146 TN, 42 FN","81.76% Prec., 15.61% FPR",82 bugs,272/350 (77.71%) same core (272/311 = 87.46% explicit); 39 (11.14%) conflict
-paired_buggy_vs_fixed,DeepSeek-V4-flash (Fixed Intent),350,"151 TP, 32 FP, 131 TN, 24 FN","82.51% Prec., 19.63% FPR",100 bugs,76/100 (76.00%) shared fixed-intent bugs + 6 buggy-only bugs
-prefix_semantic_validity,Semantically Valid Prefixes,311,88.86%,70 EvoSuite / 241 LLM,"27 FP, 126 TN (17.65% FPR)",Retains 93.1% of detected bugs when invalid prefixes are excluded
+paired_buggy_vs_fixed,Qwen3.8-flash (Buggy Intent),350,"34 FP, 144 TN (19.10% FPR)",78.6% TP retention,78.9% bug recovery,248/350 (70.86%) same core (248/285 = 87.02% explicit); 37 (10.57%) conflict
+paired_buggy_vs_fixed,Qwen3.8-flash (Fixed Intent),350,"25 FP, 141 TN (15.06% FPR)",100.0% TP (ref.),100.0% bugs (ref.),Consistent pairs retain 95.0% TPs; conflicting pairs retain 24.1% (66.7% of net TP gap)
+paired_buggy_vs_fixed,DeepSeek-V4-flash (Buggy Intent),350,"27 FP, 146 TN (15.61% FPR)",80.1% TP retention,76.0% bug recovery,272/350 (77.71%) same core (272/311 = 87.46% explicit); 39 (11.14%) conflict
+paired_buggy_vs_fixed,DeepSeek-V4-flash (Fixed Intent),350,"32 FP, 131 TN (19.63% FPR)",100.0% TP (ref.),100.0% bugs (ref.),Consistent pairs retain 98.1% TPs; conflicting pairs retain 21.4% (73.3% of net TP gap)
+prefix_semantic_validity,Semantically Valid Prefixes,311,88.86%,70 EvoSuite / 241 LLM,"27 FP, 126 TN (17.65% FPR)",Bug detections come overwhelmingly from valid prefixes
 prefix_semantic_validity,Semantically Invalid Prefixes,39,11.14%,20 EvoSuite / 19 LLM,"4 FP, 12 TN (25.00% FPR)","14 precondition, 10 omitted constraint, 10 faithful, 5 unexecuted"

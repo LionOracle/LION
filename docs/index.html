@@ -167,30 +167,28 @@
               <th class="left">Model</th>
               <th class="left">Intent / Subgroup</th>
               <th>Cases</th>
-              <th>TP</th>
-              <th>FP</th>
-              <th>TN</th>
-              <th>FN</th>
-              <th>Prec. / FPR</th>
-              <th>Bugs</th>
+              <th>FP / TN</th>
+              <th>FPR</th>
+              <th>TP Retention</th>
+              <th>Bug Recovery</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td class="left">Qwen3.8-flash</td><td class="left">All Combined (Buggy Intent)</td><td>350</td><td>121</td><td>34</td><td>144</td><td>42</td><td>78.06% / 19.10%</td><td>81</td></tr>
-            <tr><td class="left">Qwen3.8-flash</td><td class="left">All Combined (Fixed Intent)</td><td>350</td><td class="best">154</td><td class="best">25</td><td>141</td><td>17</td><td class="best">86.03% / 15.06%</td><td class="best">95</td></tr>
-            <tr><td class="left">Qwen3.8-flash</td><td class="left">Consistent Core (<em>same</em>)</td><td>248 (70.86%)</td><td>96 vs. 101</td><td>15 vs. 14</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-            <tr><td class="left">Qwen3.8-flash</td><td class="left">Conflicting (<em>conflict</em>)</td><td>37 (10.57%)</td><td>7 vs. 29</td><td>4 vs. 4</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-            <tr><td class="left">Qwen3.8-flash</td><td class="left">One-Sided / Both Unspecified</td><td>44 / 21</td><td>18 vs. 24</td><td>15 vs. 7</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-            <tr class="sep-top"><td class="left">DeepSeek-V4-flash</td><td class="left">All Combined (Buggy Intent)</td><td>350</td><td>121</td><td class="best">27</td><td>146</td><td>42</td><td>81.76% / <strong>15.61%</strong></td><td>82</td></tr>
-            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">All Combined (Fixed Intent)</td><td>350</td><td class="best">151</td><td>32</td><td>131</td><td>24</td><td><strong>82.51%</strong> / 19.63%</td><td class="best">100</td></tr>
-            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Consistent Core (<em>same</em>)</td><td>272 (77.71%)</td><td>106 vs. 108</td><td>16 vs. 23</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Conflicting (<em>conflict</em>)</td><td>39 (11.14%)</td><td>6 vs. 28</td><td>6 vs. 5</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">One-Sided / Both Unspecified</td><td>22 / 17</td><td>9 vs. 15</td><td>5 vs. 4</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">All Combined (Buggy Intent)</td><td>350</td><td>34 / 144</td><td>19.10%</td><td>78.6%</td><td>78.9%</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">All Combined (Fixed Intent)</td><td>350</td><td>25 / 141</td><td class="best">15.06%</td><td>100.0% (ref.)</td><td>100.0% (ref.)</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">Consistent Core (<em>same</em>)</td><td>248 (70.86%)</td><td>15 vs. 14 FP</td><td>&mdash;</td><td>95.0%</td><td>&mdash;</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">Conflicting (<em>conflict</em>)</td><td>37 (10.57%)</td><td>4 vs. 4 FP</td><td>&mdash;</td><td>24.1%</td><td>&mdash;</td></tr>
+            <tr><td class="left">Qwen3.8-flash</td><td class="left">One-Sided / Both Unspecified</td><td>44 / 21</td><td>15 vs. 7 FP</td><td>&mdash;</td><td>75.0%</td><td>&mdash;</td></tr>
+            <tr class="sep-top"><td class="left">DeepSeek-V4-flash</td><td class="left">All Combined (Buggy Intent)</td><td>350</td><td>27 / 146</td><td class="best">15.61%</td><td>80.1%</td><td>76.0%</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">All Combined (Fixed Intent)</td><td>350</td><td>32 / 131</td><td>19.63%</td><td>100.0% (ref.)</td><td>100.0% (ref.)</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Consistent Core (<em>same</em>)</td><td>272 (77.71%)</td><td>16 vs. 23 FP</td><td>&mdash;</td><td>98.1%</td><td>&mdash;</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">Conflicting (<em>conflict</em>)</td><td>39 (11.14%)</td><td>6 vs. 5 FP</td><td>&mdash;</td><td>21.4%</td><td>&mdash;</td></tr>
+            <tr><td class="left">DeepSeek-V4-flash</td><td class="left">One-Sided / Both Unspecified</td><td>22 / 17</td><td>5 vs. 4 FP</td><td>&mdash;</td><td>60.0%</td><td>&mdash;</td></tr>
           </tbody>
         </table>
       </div>
       <div class="table-note">
-        <em>Notes:</em> Remaining cases out of 350 failed to compile (9 vs. 13 on Qwen3.8-flash, and 14 vs. 12 on DeepSeek-V4-flash). Buggy- and fixed-version intents share 75 bugs (75/95 = 78.95%) on Qwen3.8-flash and 76 bugs (76/100 = 76.00%) on DeepSeek-V4-flash, plus 6 buggy-only bugs on each model. Among pairs where both intents state a concrete expected outcome (<em>n</em> = 285 on Qwen3.8-flash and <em>n</em> = 311 on DeepSeek-V4-flash), agreement reaches 87.02% (248/285) and 87.46% (272/311).
+        <em>Notes:</em> <strong>TP Retention</strong> denotes buggy-intent TPs relative to fixed-intent TPs, and <strong>Bug Recovery</strong> denotes the share of fixed-intent detected bugs also detected with buggy-version intents. Among pairs where both intents state a concrete expected outcome (<em>n</em> = 285 on Qwen3.8-flash and <em>n</em> = 311 on DeepSeek-V4-flash), agreement reaches 87.02% (248/285) and 87.46% (272/311).
       </div>
 
       <div class="table-caption">Table V. Controlled Stage 1 Focal-Body Ablation on 734 Defects4J EvoSuite Prefixes</div>
@@ -293,7 +291,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="left">Semantically Valid Prefixes</td><td>311</td><td>88.86%</td><td class="left wrap">70 EvoSuite, 241 LLM; 27 FP, 126 TN (17.65% FPR); retains 93.1% of detected bugs</td></tr>
+            <tr><td class="left">Semantically Valid Prefixes</td><td>311</td><td>88.86%</td><td class="left wrap">70 EvoSuite, 241 LLM; 27 FP, 126 TN (17.65% FPR); bug detections come overwhelmingly from valid prefixes</td></tr>
             <tr><td class="left">Semantically Invalid Prefixes</td><td>39</td><td>11.14%</td><td class="left wrap">20 EvoSuite, 19 LLM; 4 FP, 12 TN (25.00% FPR)</td></tr>
             <tr class="group-row"><td colspan="4">Breakdown of the 39 Semantically Invalid Prefixes</td></tr>
             <tr><td class="left">&emsp;Erroneous precondition assumption</td><td>14</td><td>35.90%</td><td class="left wrap">Assumes a violated precondition holds</td></tr>
