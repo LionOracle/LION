@@ -25,7 +25,6 @@
     <div class="paper-header">
       <div class="eyebrow">Online Appendix &amp; Replication Artifact</div>
       <h1>LLM-Based Test Oracle Generation Augmented by Automated Test Intent Inference</h1>
-      <p class="authors">Zheng Ding, Yanjie Jiang, Yuxia Zhang, and Hui Liu</p>
       <p class="header-summary">
         This page provides the online appendix accompanying our manuscript, including full paired statistical significance tests across 43,956 evaluation records (Appendix&nbsp;A), stratified full-population estimates across all 62,521 EvoSuite prefixes (Appendix&nbsp;B), RQ2 bug-copying, paired buggy-vs.-fixed intent, component ablation, fallback, exception-inference, prefix-validity, Javadoc-interval, and patch-free behavioral breakdowns (Appendix&nbsp;C), all prompt templates (Appendix&nbsp;D), and the 100-bug GrowingBugs fixing-commit audit.
       </p>
@@ -291,8 +290,8 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="left">Semantically Valid Prefixes</td><td>311</td><td>88.86%</td><td class="left wrap">70 EvoSuite, 241 LLM; 27 FP, 126 TN (17.65% FPR); bug detections come overwhelmingly from valid prefixes</td></tr>
-            <tr><td class="left">Semantically Invalid Prefixes</td><td>39</td><td>11.14%</td><td class="left wrap">20 EvoSuite, 19 LLM; 4 FP, 12 TN (25.00% FPR)</td></tr>
+            <tr><td class="left">Semantically Valid Prefixes</td><td>311</td><td>88.86%</td><td class="left wrap">70 EvoSuite, 241 LLM; 17.65% FPR; primary source of detected bugs</td></tr>
+            <tr><td class="left">Semantically Invalid Prefixes</td><td>39</td><td>11.14%</td><td class="left wrap">20 EvoSuite, 19 LLM; 25.00% FPR</td></tr>
             <tr class="group-row"><td colspan="4">Breakdown of the 39 Semantically Invalid Prefixes</td></tr>
             <tr><td class="left">&emsp;Erroneous precondition assumption</td><td>14</td><td>35.90%</td><td class="left wrap">Assumes a violated precondition holds</td></tr>
             <tr><td class="left">&emsp;Omitted key constraint</td><td>10</td><td>25.64%</td><td class="left wrap">Drops essential input or state constraints</td></tr>

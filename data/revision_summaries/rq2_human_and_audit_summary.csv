@@ -1,8 +1,8 @@
 analysis,model_or_group,cases,metric_1,metric_2,metric_3,notes
-human_likert_subgroups,Defects4J EvoSuite,80,Score 5: 62 (77.5%),Score 4: 10 (12.5%),Score >=4: 72/80 (90.0%),"Score 3: 5, Score 2: 3, Score 1: 0"
-human_likert_subgroups,Defects4J LLM,240,Score 5: 193 (80.4%),Score 4: 21 (8.8%),Score >=4: 214/240 (89.2%),"Score 3: 11, Score 2: 15, Score 1: 0"
-human_likert_subgroups,GrowingBugs EvoSuite,10,Score 5: 7 (70.0%),Score 4: 2 (20.0%),Score >=4: 9/10 (90.0%),"Score 3: 1, Score 2: 0, Score 1: 0"
-human_likert_subgroups,GrowingBugs LLM,20,Score 5: 20 (100.0%),Score 4: 0 (0.0%),Score >=4: 20/20 (100.0%),"Score 3: 0, Score 2: 0, Score 1: 0"
+human_likert_subgroups,Defects4J EvoSuite,80,Score 5: 70 (87.5%),Score 4: 2 (2.5%),Score >=4: 72/80 (90.0%),"Score 3: 3, Score 2: 5, Score 1: 0"
+human_likert_subgroups,Defects4J LLM,240,Score 5: 187 (77.9%),Score 4: 27 (11.3%),Score >=4: 214/240 (89.2%),"Score 3: 13, Score 2: 13, Score 1: 0"
+human_likert_subgroups,GrowingBugs EvoSuite,10,Score 5: 6 (60.0%),Score 4: 3 (30.0%),Score >=4: 9/10 (90.0%),"Score 3: 1, Score 2: 0, Score 1: 0"
+human_likert_subgroups,GrowingBugs LLM,20,Score 5: 19 (95.0%),Score 4: 1 (5.0%),Score >=4: 20/20 (100.0%),"Score 3: 0, Score 2: 0, Score 1: 0"
 human_likert_subgroups,Total (All 350),350,Score 5: 282 (80.6%),Score 4: 33 (9.4%),Score >=4: 315/350 (90.0%),"ICC(A,3)=0.85 (0.846), ICC(A,1)=0.65"
 stage1_bug_copying,GPT-4o,350,15/350 (4.29%),15/281 (5.34%) on patched,12/15 (80.00%) propagated,"11 FN, 3 FP, 1 TP"
 stage1_bug_copying,Qwen3.8-flash,350,23/350 (6.57%),23/281 (8.19%) on patched,21/23 (91.30%) propagated,"20 FN, 2 FP, 1 TN"
@@ -11,5 +11,5 @@ paired_buggy_vs_fixed,Qwen3.8-flash (Buggy Intent),350,"34 FP, 144 TN (19.10% FP
 paired_buggy_vs_fixed,Qwen3.8-flash (Fixed Intent),350,"25 FP, 141 TN (15.06% FPR)",100.0% TP (ref.),100.0% bugs (ref.),Consistent pairs retain 95.0% TPs; conflicting pairs retain 24.1% (66.7% of net TP gap)
 paired_buggy_vs_fixed,DeepSeek-V4-flash (Buggy Intent),350,"27 FP, 146 TN (15.61% FPR)",80.1% TP retention,76.0% bug recovery,272/350 (77.71%) same core (272/311 = 87.46% explicit); 39 (11.14%) conflict
 paired_buggy_vs_fixed,DeepSeek-V4-flash (Fixed Intent),350,"32 FP, 131 TN (19.63% FPR)",100.0% TP (ref.),100.0% bugs (ref.),Consistent pairs retain 98.1% TPs; conflicting pairs retain 21.4% (73.3% of net TP gap)
-prefix_semantic_validity,Semantically Valid Prefixes,311,88.86%,70 EvoSuite / 241 LLM,"27 FP, 126 TN (17.65% FPR)",Bug detections come overwhelmingly from valid prefixes
-prefix_semantic_validity,Semantically Invalid Prefixes,39,11.14%,20 EvoSuite / 19 LLM,"4 FP, 12 TN (25.00% FPR)","14 precondition, 10 omitted constraint, 10 faithful, 5 unexecuted"
+prefix_semantic_validity,Semantically Valid Prefixes,311,88.86%,70 EvoSuite / 241 LLM,17.65% FPR,Primary source of detected bugs
+prefix_semantic_validity,Semantically Invalid Prefixes,39,11.14%,20 EvoSuite / 19 LLM,25.00% FPR,"14 precondition, 10 omitted constraint, 10 faithful, 5 unexecuted"
